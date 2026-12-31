@@ -496,6 +496,8 @@
       padding: 10px 12px;
       border-radius: 8px;
     }
+    .plan-list { margin: 6px 0 0; padding-left: 16px; font-size: 12px; color: var(--muted); }
+    .plan-list li { margin-bottom: 3px; }
   </style>
 </head>
 <body>
@@ -631,6 +633,64 @@
         { category: 'Study', title: 'Focused study (45–60 min)' },
         { category: 'Exercise / Movement', title: 'Glute / strength workout (3x/week)' },
         { category: 'Personal Care', title: 'Posture stretch & evening care' }
+      ]
+    };
+
+    const WORKOUT_PLANS = {
+      Salman: [
+        {
+          day: 'Day 1 (Tue)',
+          title: 'Upper Body & Posture',
+          duration: 20,
+          moves: ['Push-ups (incline or regular) — 3×10', 'Doorway / band rows — 3×12', 'Wall angels & shoulder rolls — 2×10', 'Plank — 2×30s']
+        },
+        {
+          day: 'Day 2 (Thu)',
+          title: 'Lower Body & Energy',
+          duration: 20,
+          moves: ['Bodyweight squats — 3×12', 'Glute bridges — 3×12', 'Calf raises — 3×15', 'Hip flexor stretch — 60s each side']
+        },
+        {
+          day: 'Day 3 (Sat)',
+          title: 'Full-Body Recovery & Core',
+          duration: 25,
+          moves: ['Brisk walk or light jog — 10 min', 'Reverse lunges — 2×10/leg', 'Bird-dog — 2×10/side', 'Cat-cow & lower-back stretch — 5 min']
+        }
+      ],
+      Musu: [
+        {
+          day: 'Day 1 (Mon)',
+          title: 'Glute & Lower-Body Focus',
+          duration: 30,
+          moves: ['Glute bridges — 3×15 (2s pause at top)', 'Sumo squats — 3×12', 'Donkey kicks — 3×12/leg', 'Side-lying leg lifts — 2×15/leg']
+        },
+        {
+          day: 'Day 2 (Wed)',
+          title: 'Full-Body Strength & Posture',
+          duration: 30,
+          moves: ['Goblet / bodyweight squats — 3×12', 'Reverse lunges — 3×10/leg', 'Wall push-ups — 3×10', 'Standing posture stretch & planks — 2×30s']
+        },
+        {
+          day: 'Day 3 (Fri)',
+          title: 'Glute Sculpt & Core',
+          duration: 30,
+          moves: ['Single-leg glute bridge — 3×10/leg', 'Step-ups (stairs/chair) — 3×10/leg', 'Clamshells — 3×15/side', 'Dead-bug core hold — 2×10/side']
+        }
+      ]
+    };
+
+    const MEAL_PLANS = {
+      Salman: [
+        { label: 'Early Morning', text: '1 glass water + 2 dates or banana before madrasa; light breakfast after recovery sleep (2 eggs/dosa/puttu + tea).' },
+        { label: 'Midday / Work Break', text: 'Rice or chapati + fish/chicken/dal/egg curry + veggies + curd.' },
+        { label: 'Evening Snack', text: 'Roasted peanuts, boiled eggs, or banana + milk shake for healthy calories.' },
+        { label: 'Night (Keep Light)', text: 'Chapati/dosa/oats + protein curry so you can sleep soon after returning home.' }
+      ],
+      Musu: [
+        { label: 'Before College (6:30 AM)', text: '2 boiled eggs or peanut butter toast + banana or milk (quick fuel).' },
+        { label: 'Lunch (College)', text: 'Rice/chapati + chicken/fish/egg/dal + thoran/veggies for steady protein.' },
+        { label: 'After College (6:00 PM)', text: 'High-protein snack: milk/banana shake, roasted chana, or peanuts + dates.' },
+        { label: 'Dinner', text: 'Balanced home meal (rice/chapati + protein + veg) + plenty of water before bedtime.' }
       ]
     };
 
@@ -1030,7 +1090,7 @@
 
       let html = `
         <div class="note-box">
-          <strong>Gentle reminder:</strong> Sleep is a health priority, never a discipline flaw. Weight gain should be gradual with balanced food and protein—never a competition.
+          <strong>2027 Plan:</strong> 3 workouts per week per person, paired with simple protein & balanced meals for steady, healthy progress—always protecting sleep.
         </div>
       `;
 
@@ -1042,6 +1102,38 @@
             <div class="grid-2">
               <label class="row-item" style="cursor:pointer"><span class="row-title">Protein meal</span><input type="checkbox" style="width:20px;height:20px" data-prot="${p}" ${d.proteinChecked?'checked':''}/></label>
               <label class="row-item" style="cursor:pointer"><span class="row-title">Balanced meals</span><input type="checkbox" style="width:20px;height:20px" data-bal="${p}" ${d.balancedMealChecked?'checked':''}/></label>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">${p}'s 3×/Week Workout Plan</h3><p class="card-sub">Tap Log on any day you finish</p></div></div>
+            <div class="stack">
+              ${WORKOUT_PLANS[p].map((wp, idx) => `
+                <div class="row-item" style="align-items:flex-start">
+                  <div class="row-main">
+                    <div class="row-title">${escapeHtml(wp.day)} — ${escapeHtml(wp.title)}</div>
+                    <div class="row-meta">${wp.duration} min</div>
+                    <ul class="plan-list">
+                      ${wp.moves.map(m => `<li>${escapeHtml(m)}</li>`).join('')}
+                    </ul>
+                  </div>
+                  <button class="btn btn-primary" style="padding:6px 10px;font-size:11px;flex-shrink:0" data-quick-wo="${p}::${idx}">Log</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">${p}'s Meal Plan Guide</h3><p class="card-sub">Simple, everyday food for steady energy</p></div></div>
+            <div class="stack">
+              ${MEAL_PLANS[p].map(mp => `
+                <div class="row-item">
+                  <div class="row-main">
+                    <div class="row-title">${escapeHtml(mp.label)}</div>
+                    <div class="row-meta" style="font-size:12px">${escapeHtml(mp.text)}</div>
+                  </div>
+                </div>
+              `).join('')}
             </div>
           </div>
         `;
@@ -1061,7 +1153,7 @@
         </div>
 
         <div class="card">
-          <div class="card-header"><div><h3 class="card-title">Workouts & Movement</h3><p class="card-sub">Squats, glute bridges, lunges, mobility</p></div><button id="add-workout-btn" class="btn btn-primary" style="padding:7px 12px;font-size:12px">+ Log Workout</button></div>
+          <div class="card-header"><div><h3 class="card-title">Workout History</h3><p class="card-sub">${workouts.length} sessions logged</p></div><button id="add-workout-btn" class="btn btn-primary" style="padding:7px 12px;font-size:12px">+ Custom Workout</button></div>
           <div class="stack">
             ${workouts.length ? workouts.slice(0, 15).map(w => `
               <div class="row-item">
@@ -1077,6 +1169,12 @@
 
       main.querySelectorAll('[data-prot]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.prot).proteinChecked = el.checked; persistPerson(el.dataset.prot); });
       main.querySelectorAll('[data-bal]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.bal).balancedMealChecked = el.checked; persistPerson(el.dataset.bal); });
+      main.querySelectorAll('[data-quick-wo]').forEach(b => b.onclick = () => {
+        const [p, idx] = b.dataset.quickWo.split('::');
+        const wp = WORKOUT_PLANS[p][Number(idx)];
+        data.workouts.push({ id: uid('wo'), person: p, title: `${wp.day}: ${wp.title}`, duration: wp.duration, date: activeDate });
+        persistExtras(); render(); showToast(`Logged for ${p}`);
+      });
       main.querySelectorAll('[data-del-weight]').forEach(b => b.onclick = () => { data.weights = data.weights.filter(x => x.id !== b.dataset.delWeight); persistExtras(); render(); showToast('Weight removed'); });
       main.querySelectorAll('[data-del-workout]').forEach(b => b.onclick = () => { data.workouts = data.workouts.filter(x => x.id !== b.dataset.delWorkout); persistExtras(); render(); showToast('Workout removed'); });
 
@@ -1104,7 +1202,7 @@
       document.getElementById('add-workout-btn').onclick = () => {
         const defP = activePerson === 'Both' ? 'Musu' : activePerson;
         openModal(`
-          <h3 class="card-title" style="margin-bottom:12px">Log Workout</h3>
+          <h3 class="card-title" style="margin-bottom:12px">Log Custom Workout</h3>
           <div class="form-grid">
             <div class="field"><label>Person</label><select id="wo-p"><option ${defP==='Salman'?'selected':''}>Salman</option><option ${defP==='Musu'?'selected':''}>Musu</option></select></div>
             <div class="field"><label>Activity</label><input id="wo-title" placeholder="e.g., Glute bridges & lunges"/></div>
