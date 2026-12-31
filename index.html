@@ -4,701 +4,564 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <title>BETTER TOGETHER 2027</title>
+  <meta name="theme-color" content="#120E18" />
   <style>
     :root {
       --bg: #120E18;
-      --card: #1C1626;
-      --well: #241C31;
+      --surface: #1C1626;
+      --surface-2: #241C31;
       --border: #322842;
       --text: #F1ECF6;
       --muted: #A79BB5;
       --accent: #A78BFA;
-      --accent-soft: rgba(167, 139, 250, 0.14);
-      --done: #82A690;
-      --done-soft: rgba(130, 166, 144, 0.16);
-      --danger: #E07A8A;
-      --danger-soft: rgba(224, 122, 138, 0.15);
-      --radius: 16px;
+      --accent-soft: rgba(167, 139, 250, 0.16);
+      --sage: #82A690;
+      --sage-soft: rgba(130, 166, 144, 0.16);
+      --coral: #E07A8A;
+      --coral-soft: rgba(224, 122, 138, 0.14);
+      --radius: 18px;
       --radius-sm: 12px;
-      --shadow: 0 6px 24px rgba(0, 0, 0, 0.28);
+      --nav-h: 72px;
     }
 
-    *, *::before, *::after {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
 
     html, body {
       margin: 0;
       padding: 0;
       background: var(--bg);
       color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
       font-size: 15px;
       line-height: 1.45;
       min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    svg {
-      display: inline-block;
-      vertical-align: middle;
-      flex-shrink: 0;
     }
 
     button, input, select, textarea {
       font-family: inherit;
-      font-size: inherit;
-      color: inherit;
+      font-size: 14px;
+      color: var(--text);
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      padding: 0;
+    button { cursor: pointer; border: none; background: none; padding: 0; }
+
+    input, select, textarea {
+      width: 100%;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 13px;
+      outline: none;
+      transition: border-color 0.2s;
     }
 
-    input[type="date"], input[type="month"] {
-      color-scheme: dark;
+    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+    textarea { resize: vertical; min-height: 80px; }
+
+    .app-shell {
+      max-width: 720px;
+      margin: 0 auto;
+      padding-bottom: calc(var(--nav-h) + 28px);
     }
 
-    /* Sticky Header */
-    .app-header {
+    .topbar {
       position: sticky;
       top: 0;
       z-index: 30;
-      background: rgba(18, 14, 24, 0.92);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      background: rgba(18, 14, 24, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-    }
-
-    .header-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 10px 14px;
+      padding: 12px 16px;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      min-width: 0;
-    }
-
-    .logo-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
       background: var(--accent-soft);
-      border: 1px solid var(--border);
+      border: 1px solid rgba(167, 139, 250, 0.3);
       display: flex;
       align-items: center;
       justify-content: center;
-      color: var(--accent);
       flex-shrink: 0;
     }
-
     .brand-title {
-      font-size: 14px;
+      font-size: 15px;
       font-weight: 700;
       letter-spacing: 0.02em;
-      margin: 0;
-      line-height: 1.15;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
+    .brand-sub { font-size: 11px; color: var(--muted); }
 
-    .brand-sub {
-      font-size: 11px;
-      color: var(--muted);
-      font-style: italic;
-      margin: 1px 0 0;
-      line-height: 1.15;
-    }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-shrink: 0;
-    }
-
-    .status-pill {
+    .sync-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
+      gap: 6px;
+      padding: 6px 10px;
       border-radius: 999px;
-      background: var(--card);
-      border: 1px solid var(--border);
       font-size: 11px;
       font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
       color: var(--muted);
     }
-
-    .status-dot {
+    .sync-dot {
       width: 7px;
       height: 7px;
       border-radius: 50%;
       background: var(--muted);
     }
+    .sync-pill.synced .sync-dot { background: var(--sage); box-shadow: 0 0 8px var(--sage); }
+    .sync-pill.synced { color: var(--sage); border-color: rgba(130, 166, 144, 0.35); }
 
     .icon-btn {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: var(--card);
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: var(--surface);
       border: 1px solid var(--border);
-      color: var(--text);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .icon-btn:active {
-      background: var(--well);
-    }
-
-    /* Main Container */
-    .main-container {
-      max-width: 640px;
-      margin: 0 auto;
-      padding: 14px 14px 96px;
-    }
-
-    /* Cards & Wells */
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px;
-      box-shadow: var(--shadow);
-      margin-bottom: 12px;
-    }
-
-    .well {
-      background: var(--well);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 11px 12px;
-    }
-
-    .row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .row-wrap {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .stack {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-    }
-
-    /* Typography helpers */
-    .h2 { font-size: 17px; font-weight: 700; margin: 0 0 2px; }
-    .h3 { font-size: 14px; font-weight: 600; margin: 0; }
-    .muted { color: var(--muted); }
-    .small { font-size: 12px; }
-    .xs { font-size: 11px; }
-    .accent { color: var(--accent); }
-    .done-text { color: var(--done); }
-    .danger-text { color: var(--danger); }
-
-    /* Buttons */
-    .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
-      padding: 9px 13px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 600;
-      min-height: 38px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: var(--accent);
-      color: #120E18;
-    }
-    .btn-soft {
-      background: var(--well);
       color: var(--text);
-      border: 1px solid var(--border);
     }
-    .btn-done {
-      background: var(--done-soft);
-      color: var(--done);
-      border: 1px solid rgba(130, 166, 144, 0.35);
-    }
-    .btn-danger {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid rgba(224, 122, 138, 0.35);
-    }
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      min-height: 30px;
-      border-radius: 9px;
-    }
-    .btn-full { width: 100%; }
+    .icon-btn:active { transform: scale(0.95); }
 
-    /* Inputs */
-    .label {
-      display: block;
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-    }
-
-    .input {
-      width: 100%;
-      background: var(--well);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 9px 11px;
-      font-size: 14px;
-      color: var(--text);
-      outline: none;
-    }
-    .input:focus {
-      border-color: var(--accent);
-    }
-    .input::placeholder {
-      color: #796B8E;
-    }
-
-    /* Segmented & Date Bar */
-    .toolbar {
+    .controls-bar {
+      padding: 12px 16px 4px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 12px;
+      gap: 10px;
     }
 
     .segmented {
       display: inline-flex;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 999px;
       padding: 3px;
       gap: 2px;
     }
-
-    .segmented button {
-      padding: 6px 12px;
-      border-radius: 9px;
+    .seg-btn {
+      padding: 6px 13px;
+      border-radius: 999px;
       font-size: 12px;
       font-weight: 600;
       color: var(--muted);
-      min-height: 30px;
+      transition: all 0.18s;
     }
-    .segmented button.active {
-      background: var(--accent);
-      color: #120E18;
-    }
+    .seg-btn.active { background: var(--accent-soft); color: var(--accent); }
 
-    .date-bar {
+    .date-picker-wrap {
       display: inline-flex;
       align-items: center;
       gap: 4px;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: 999px;
       padding: 3px 6px;
     }
-
-    .date-bar input[type="date"] {
+    .date-picker-wrap input[type="date"] {
+      width: auto;
       background: transparent;
       border: none;
-      color: var(--text);
+      padding: 4px 6px;
       font-size: 12px;
-      font-weight: 600;
-      outline: none;
-      padding: 4px 2px;
+      color: var(--text);
+      color-scheme: dark;
+    }
+    .date-nav-btn {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+    }
+    .date-nav-btn:hover { background: var(--surface-2); color: var(--text); }
+
+    .main-content { padding: 12px 16px; display: flex; flex-direction: column; gap: 14px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 15px; font-weight: 700; margin: 0; }
+    .card-sub { font-size: 12px; color: var(--muted); margin: 2px 0 0; }
+
+    .hero-card {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      background: linear-gradient(145deg, #21192E 0%, #1C1626 100%);
+    }
+    .hero-greeting { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
+    .hero-date { font-size: 12px; color: var(--muted); margin: 0; }
+
+    .ring-wrap { position: relative; width: 68px; height: 68px; flex-shrink: 0; }
+    .ring-label {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
     }
 
-    .nav-arrow {
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+
+    .stat-tile {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px;
+    }
+    .stat-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    .stat-value { font-size: 18px; font-weight: 700; }
+    .stat-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    .progress-track {
+      width: 100%;
+      height: 7px;
+      background: var(--surface-2);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--sage);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    .progress-fill.accent { background: var(--accent); }
+
+    .stepper { display: flex; align-items: center; justify-content: space-between; margin-top: 6px; gap: 6px; }
+    .step-btn {
       width: 28px;
       height: 28px;
       border-radius: 8px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 16px;
-    }
-    .nav-arrow:active { background: var(--well); color: var(--text); }
-
-    /* Progress Ring */
-    .ring-wrap {
-      position: relative;
-      width: 64px;
-      height: 64px;
-      flex-shrink: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-    .ring-wrap svg { transform: rotate(-90deg); }
-    .ring-label {
-      position: absolute;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    /* Stat Boxes */
-    .stat-box {
-      background: var(--well);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 10px 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 3px;
-    }
-    .stat-val {
-      font-size: 16px;
-      font-weight: 700;
-      line-height: 1.2;
-    }
-
-    .water-ctrl {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 2px;
-    }
-    .mini-btn {
-      width: 26px;
-      height: 26px;
-      border-radius: 8px;
-      background: var(--card);
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      font-size: 15px;
       font-weight: 700;
-      display: flex;
+      font-size: 16px;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      line-height: 1;
     }
-    .mini-btn:active { background: var(--accent); color: #120E18; }
 
-    /* Checklist Categories */
     .chips-row {
       display: flex;
       gap: 6px;
       overflow-x: auto;
       padding-bottom: 4px;
-      margin-bottom: 10px;
       scrollbar-width: none;
     }
     .chips-row::-webkit-scrollbar { display: none; }
-
     .chip {
-      white-space: nowrap;
-      padding: 5px 11px;
+      flex-shrink: 0;
+      padding: 6px 12px;
       border-radius: 999px;
       font-size: 12px;
-      font-weight: 500;
-      background: var(--card);
+      font-weight: 600;
+      background: var(--surface);
       border: 1px solid var(--border);
       color: var(--muted);
     }
-    .chip.active {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #120E18;
-      font-weight: 600;
-    }
+    .chip.active { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
 
-    .cat-group {
-      background: var(--well);
-      border: 1px solid var(--border);
-      border-radius: 13px;
-      margin-bottom: 8px;
-      overflow: hidden;
-    }
-    .cat-head {
+    .cat-group { margin-top: 10px; }
+    .cat-header {
       width: 100%;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 9px 11px;
-      text-align: left;
-    }
-    .cat-title {
-      font-size: 11px;
+      padding: 8px 4px;
+      font-size: 12px;
       font-weight: 700;
+      color: var(--muted);
       text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
+      letter-spacing: 0.04em;
     }
-    .cat-badge {
-      font-size: 11px;
-      font-weight: 600;
-      padding: 2px 8px;
-      border-radius: 999px;
-      background: var(--card);
-      color: var(--muted);
-    }
-    .cat-badge.complete {
-      background: var(--done-soft);
-      color: var(--done);
-    }
-    .cat-body {
-      padding: 0 7px 7px;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-
+    .task-list { display: flex; flex-direction: column; gap: 6px; }
     .task-item {
       display: flex;
       align-items: center;
       gap: 10px;
-      padding: 9px 10px;
-      background: var(--card);
-      border: 1px solid rgba(50, 40, 66, 0.85);
-      border-radius: 10px;
-      min-height: 44px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 11px 12px;
+      transition: opacity 0.2s;
     }
+    .task-item.done { opacity: 0.68; border-color: rgba(130, 166, 144, 0.35); }
     .task-check {
       width: 22px;
       height: 22px;
       border-radius: 7px;
-      border: 2px solid #4E4066;
+      border: 2px solid var(--border);
+      background: var(--surface);
       display: flex;
       align-items: center;
       justify-content: center;
       flex-shrink: 0;
+      color: transparent;
+      transition: all 0.15s;
+    }
+    .task-item.done .task-check {
+      background: var(--sage);
+      border-color: var(--sage);
       color: #120E18;
-      background: transparent;
     }
-    .task-check.done {
-      background: var(--done);
-      border-color: var(--done);
-    }
-    .task-text {
-      flex: 1;
-      font-size: 13px;
-      line-height: 1.3;
-    }
-    .task-text.done {
-      text-decoration: line-through;
+    .task-title { flex: 1; font-size: 14px; min-width: 0; word-break: break-word; }
+    .task-item.done .task-title { text-decoration: line-through; color: var(--muted); }
+    .task-actions { display: flex; gap: 6px; flex-shrink: 0; }
+    .mini-btn {
+      font-size: 11px;
       color: var(--muted);
-    }
-
-    /* Progress Bar */
-    .progress-track {
-      width: 100%;
-      height: 8px;
-      background: var(--card);
-      border-radius: 999px;
-      overflow: hidden;
+      padding: 4px 7px;
+      border-radius: 7px;
+      background: var(--surface);
       border: 1px solid var(--border);
     }
-    .progress-fill {
-      height: 100%;
-      background: var(--done);
-      border-radius: 999px;
-      transition: width 0.25s ease;
-    }
+    .mini-btn.danger { color: var(--coral); }
 
-    /* Fixed Bottom Navigation */
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 40;
-      background: rgba(28, 22, 38, 0.96);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-top: 1px solid var(--border);
-      padding: 6px 8px calc(8px + env(safe-area-inset-bottom, 0px));
-    }
-    .bottom-nav-inner {
-      max-width: 640px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 4px;
-    }
-    .bottom-nav button {
-      display: flex;
-      flex-direction: column;
+    .btn {
+      display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 3px;
-      padding: 6px 4px;
-      border-radius: 10px;
-      color: var(--muted);
-      font-size: 10px;
-      font-weight: 600;
-    }
-    .bottom-nav button.active {
-      color: var(--accent);
-      background: var(--accent-soft);
-    }
-
-    /* Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.68);
-      display: flex;
-      align-items: flex-end;
-      justify-content: center;
-      padding: 12px;
-    }
-    @media (min-width: 520px) {
-      .modal-backdrop { align-items: center; }
-    }
-    .modal-backdrop.hidden { display: none; }
-    .modal-panel {
-      width: 100%;
-      max-width: 440px;
-      max-height: 88vh;
-      overflow-y: auto;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 18px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
-    }
-
-    /* Toast */
-    .toast-wrap {
-      position: fixed;
-      top: 64px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
       gap: 6px;
-      pointer-events: none;
-    }
-    .toast {
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 12px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
       font-weight: 600;
-      background: var(--well);
-      border: 1px solid var(--done);
-      color: var(--text);
-      box-shadow: var(--shadow);
-      white-space: nowrap;
+      transition: transform 0.12s, opacity 0.15s;
     }
-    .toast.danger {
-      border-color: var(--danger);
-      color: var(--danger);
+    .btn:active { transform: scale(0.97); }
+    .btn-primary { background: var(--accent); color: #120E18; }
+    .btn-secondary { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); }
+    .btn-danger { background: var(--coral-soft); border: 1px solid rgba(224, 122, 138, 0.35); color: var(--coral); }
+    .btn-full { width: 100%; }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
     }
+    .row-main { min-width: 0; flex: 1; }
+    .row-title { font-size: 14px; font-weight: 600; }
+    .row-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+    .row-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .badge.sage { background: var(--sage-soft); color: var(--sage); }
+    .badge.coral { background: var(--coral-soft); color: var(--coral); }
 
     .empty-state {
       text-align: center;
       padding: 18px 12px;
       color: var(--muted);
-      font-size: 12px;
-      background: var(--well);
+      font-size: 13px;
+      background: var(--surface-2);
       border: 1px dashed var(--border);
       border-radius: var(--radius-sm);
     }
 
-    .mb-2 { margin-bottom: 8px; }
-    .mb-3 { margin-bottom: 12px; }
-    .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
+    .form-grid { display: flex; flex-direction: column; gap: 10px; }
+    .field label { display: block; font-size: 11px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+
+    .bottom-nav {
+      position: fixed;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 20px);
+      max-width: 688px;
+      height: 62px;
+      background: rgba(28, 22, 38, 0.94);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      padding: 6px;
+      z-index: 40;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+    }
+    .nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      border-radius: 14px;
+      color: var(--muted);
+      font-size: 10px;
+      font-weight: 600;
+    }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(8, 5, 12, 0.72);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 60;
+      padding: 12px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 520px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px;
+    }
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-10px);
+      background: var(--surface-2);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s;
+      z-index: 80;
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+    .stack { display: flex; flex-direction: column; gap: 8px; }
+    .note-box {
+      font-size: 12px;
+      color: var(--muted);
+      background: var(--surface-2);
+      border-left: 3px solid var(--accent);
+      padding: 10px 12px;
+      border-radius: 8px;
+    }
   </style>
 </head>
 <body>
-
-  <!-- Sticky Header -->
-  <header class="app-header">
-    <div class="header-inner">
+  <div class="app-shell">
+    <header class="topbar">
       <div class="brand">
-        <div class="logo-badge">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
-            <path d="M12 21c-4.5-3.2-7-6.8-7-10.5A4.5 4.5 0 0 1 12 7a4.5 4.5 0 0 1 7 3.5c0 3.7-2.5 7.3-7 10.5z"/>
-          </svg>
+        <div class="brand-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#A78BFA" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9.5-8.5C.5 9.2 2.4 5 6.5 5c2.1 0 3.7 1.2 5.5 3 1.8-1.8 3.4-3 5.5-3 4.1 0 6 4.2 4 7.5C19 16.5 12 21 12 21z"/></svg>
         </div>
-        <div style="min-width:0;">
-          <h1 class="brand-title">BETTER TOGETHER 2027</h1>
-          <p class="brand-sub">Grow gently. Grow together.</p>
+        <div style="min-width:0">
+          <div class="brand-title">BETTER TOGETHER 2027</div>
+          <div class="brand-sub">Grow gently. Grow together.</div>
         </div>
       </div>
-
       <div class="header-actions">
-        <span class="status-pill" id="status-pill">
-          <span class="status-dot"></span>
-          <span>Saved</span>
-        </span>
-        <button id="open-settings-btn" class="icon-btn" title="Settings & Backup" aria-label="Settings and Backup">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:18px;height:18px;">
-            <circle cx="12" cy="12" r="3"/>
-            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
-          </svg>
+        <div id="sync-pill" class="sync-pill"><span class="sync-dot"></span><span id="sync-text">Offline</span></div>
+        <button id="open-settings" class="icon-btn" title="Settings & Backup" aria-label="Settings & Backup">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.09a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.09a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
+    </header>
+
+    <div class="controls-bar">
+      <div id="person-switch" class="segmented">
+        <button class="seg-btn active" data-person="Salman">Salman</button>
+        <button class="seg-btn" data-person="Musu">Musu</button>
+        <button class="seg-btn" data-person="Both">Both</button>
+      </div>
+      <div class="date-picker-wrap">
+        <button id="prev-day" class="date-nav-btn" aria-label="Previous day">‹</button>
+        <input id="active-date" type="date" aria-label="Active date" />
+        <button id="next-day" class="date-nav-btn" aria-label="Next day">›</button>
+      </div>
     </div>
-  </header>
 
-  <!-- Main Container -->
-  <main class="main-container">
-    <div id="view-root"></div>
-  </main>
+    <main id="app-main" class="main-content"></main>
+  </div>
 
-  <!-- Fixed Bottom Navigation -->
-  <nav class="bottom-nav" aria-label="Bottom Navigation">
-    <div class="bottom-nav-inner" id="bottom-nav"></div>
+  <nav class="bottom-nav" aria-label="Primary">
+    <button class="nav-btn active" data-tab="today">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      <span>Today</span>
+    </button>
+    <button class="nav-btn" data-tab="health">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>
+      <span>Health</span>
+    </button>
+    <button class="nav-btn" data-tab="growth">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      <span>Growth</span>
+    </button>
+    <button class="nav-btn" data-tab="money">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
+      <span>Money</span>
+    </button>
+    <button class="nav-btn" data-tab="review">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></svg>
+      <span>Review</span>
+    </button>
   </nav>
 
-  <!-- Modal Root -->
-  <div id="modal-root" class="modal-backdrop hidden"></div>
+  <div id="modal-backdrop" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div id="modal-sheet" class="modal-sheet"></div>
+  </div>
 
-  <!-- Toast Root -->
-  <div id="toast-root" class="toast-wrap"></div>
+  <div id="toast-root" class="toast"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -714,7 +577,7 @@
       measurementId: "G-5J6SVCE2JV"
     };
 
-    const STORAGE_KEY = 'bt2027_data_v1';
+    const STORAGE_KEY = 'bt2027_data_v2';
     const PEOPLE = ['Salman', 'Musu'];
     const TASK_CATEGORIES = [
       'Prayer',
@@ -728,7 +591,7 @@
       'Personal Care',
       'Custom'
     ];
-    const MONEY_CATEGORIES = ['Food', 'Travel', 'Personal', 'Education', 'Savings', 'Other'];
+    const MONEY_CATEGORIES = ['Food', 'Travel', 'Personal', 'Education', 'Savings', 'Income', 'Other'];
 
     const DEFAULT_TASKS = {
       Salman: [
@@ -744,12 +607,12 @@
         { category: 'Sleep', title: 'Recovery sleep after madrasa' },
         { category: 'Meals & Nutrition', title: 'Balanced meal during work break' },
         { category: 'Meals & Nutrition', title: 'Extra calorie / protein snack' },
-        { category: 'Water', title: 'Hit daily water goal (8 glasses)' },
-        { category: 'Work / College', title: 'Madrasa teaching (5:45 AM)' },
+        { category: 'Water', title: 'Daily water goal (8 glasses)' },
+        { category: 'Work / College', title: 'Madrasa teaching' },
         { category: 'Work / College', title: 'Work shift (10 AM – 10/11 PM)' },
         { category: 'Study', title: 'Personal learning / reading' },
-        { category: 'Exercise / Movement', title: 'Light movement or recovery walk' },
-        { category: 'Personal Care', title: 'Rest, hygiene & wind-down' }
+        { category: 'Exercise / Movement', title: 'Light mobility / recovery movement' },
+        { category: 'Personal Care', title: 'Evening wind-down' }
       ],
       Musu: [
         { category: 'Prayer', title: 'Fajr prayer' },
@@ -757,1137 +620,831 @@
         { category: 'Prayer', title: 'Asr prayer' },
         { category: 'Prayer', title: 'Maghrib prayer' },
         { category: 'Prayer', title: 'Isha prayer' },
+        { category: 'Prayer', title: 'Tahajjud (optional — protect sleep)' },
         { category: "Qur'an & Adhkar", title: "Daily Qur'an recitation" },
         { category: "Qur'an & Adhkar", title: 'Morning & evening adhkar' },
-        { category: 'Sleep', title: 'Protect proper night sleep' },
-        { category: 'Meals & Nutrition', title: 'Nourishing balanced meals' },
-        { category: 'Meals & Nutrition', title: 'Protein-rich snack for healthy gain' },
-        { category: 'Water', title: 'Hit daily water goal (8 glasses)' },
-        { category: 'Work / College', title: 'College (8 AM – 4:30 PM)' },
-        { category: 'Study', title: '45–60 min focused study (25m blocks)' },
-        { category: 'Exercise / Movement', title: 'Glute/posture session (3x/wk as recovered)' },
-        { category: 'Personal Care', title: 'Rest & unwind after commute' }
+        { category: 'Sleep', title: 'Consistent bedtime (protect sleep)' },
+        { category: 'Meals & Nutrition', title: 'High-protein balanced meal' },
+        { category: 'Meals & Nutrition', title: 'Healthy calorie snack' },
+        { category: 'Water', title: 'Daily water goal (8 glasses)' },
+        { category: 'Work / College', title: 'College (8:00 AM – 4:30 PM)' },
+        { category: 'Study', title: 'Focused study (45–60 min)' },
+        { category: 'Exercise / Movement', title: 'Glute / strength workout (3x/week)' },
+        { category: 'Personal Care', title: 'Posture stretch & evening care' }
       ]
     };
 
-    const NAV_ITEMS = [
-      { id: 'today', label: 'Today', icon: '<rect x="3" y="4" width="18" height="18" rx="3"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>' },
-      { id: 'health', label: 'Health', icon: '<path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>' },
-      { id: 'growth', label: 'Growth', icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>' },
-      { id: 'money', label: 'Money', icon: '<rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/>' },
-      { id: 'review', label: 'Review', icon: '<line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/>' }
-    ];
-
-    /* Helpers */
-    function uid() {
-      return 'id_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2, 7);
+    function todayISO() {
+      const d = new Date();
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     }
 
-    function esc(str) {
-      return String(str == null ? '' : str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;')
-        .replace(/'/g, '&#39;');
-    }
-
-    function toDateKey(d) {
-      const dt = d ? new Date(d) : new Date();
-      const y = dt.getFullYear();
-      const m = String(dt.getMonth() + 1).padStart(2, '0');
-      const day = String(dt.getDate()).padStart(2, '0');
-      return y + '-' + m + '-' + day;
-    }
-
-    function addDays(dateStr, delta) {
-      const parts = dateStr.split('-').map(Number);
-      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-      dt.setDate(dt.getDate() + delta);
-      return toDateKey(dt);
-    }
-
-    function getMonthKey(dateStr) {
-      return String(dateStr || toDateKey()).slice(0, 7);
-    }
-
-    function addMonths(monthStr, delta) {
-      const parts = monthStr.split('-').map(Number);
-      const dt = new Date(parts[0], parts[1] - 1 + delta, 1);
-      return dt.getFullYear() + '-' + String(dt.getMonth() + 1).padStart(2, '0');
-    }
-
-    function getWeekStart(dateStr) {
-      const parts = dateStr.split('-').map(Number);
-      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-      const day = dt.getDay();
-      const diff = day === 0 ? -6 : 1 - day;
-      dt.setDate(dt.getDate() + diff);
-      return toDateKey(dt);
-    }
-
-    function getWeekDates(weekStartStr) {
-      const arr = [];
-      for (let i = 0; i < 7; i++) arr.push(addDays(weekStartStr, i));
-      return arr;
-    }
-
-    function formatDate(dateStr) {
-      const parts = dateStr.split('-').map(Number);
-      const dt = new Date(parts[0], parts[1] - 1, parts[2]);
-      return dt.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short' });
-    }
-
-    function formatMonth(monthStr) {
-      const parts = monthStr.split('-').map(Number);
-      const dt = new Date(parts[0], parts[1] - 1, 1);
-      return dt.toLocaleDateString('en-IN', { month: 'long', year: 'numeric' });
-    }
-
-    /* State & Sync */
-    let db = null;
-    let sharedDocRef = null;
-    let isRemoteUpdate = false;
-
-    function setSyncStatus(label, isOnline) {
-      const pill = document.getElementById('status-pill');
-      if (!pill) return;
-      const dot = pill.querySelector('.status-dot');
-      const text = pill.querySelectorAll('span')[1];
-      if (text) text.textContent = label;
-      if (dot) dot.style.background = isOnline ? '#82A690' : '#A79BB5';
-      pill.style.color = isOnline ? '#82A690' : '#A79BB5';
+    function uid(prefix = 'id') {
+      return `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
     }
 
     function emptyData() {
       return {
-        updatedAt: 0,
         dailyLogs: {},
         weights: [],
         workouts: [],
-        studySessions: [],
-        sharedGoals: [],
+        studies: [],
+        goals: [],
         moneyEntries: [],
         savingsTargets: [],
-        reflections: {}
+        reflections: { weekly: {}, monthly: {} }
       };
     }
 
-    function loadData() {
+    function loadLocal() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('bt2027_data_v1');
         if (!raw) return emptyData();
-        const parsed = JSON.parse(raw);
-        const base = emptyData();
-        Object.keys(base).forEach(function (k) {
-          if (parsed[k] !== undefined && parsed[k] !== null) base[k] = parsed[k];
-        });
-        return base;
-      } catch (e) {
+        return { ...emptyData(), ...JSON.parse(raw) };
+      } catch {
         return emptyData();
       }
     }
 
-    let data = loadData();
-    const ui = {
-      tab: 'today',
-      date: toDateKey(),
-      person: 'Both',
-      categoryFilter: 'All',
-      collapsedCats: {},
-      moneyMonth: getMonthKey(toDateKey()),
-      reviewMode: 'weekly',
-      reviewWeekStart: getWeekStart(toDateKey()),
-      reviewMonth: getMonthKey(toDateKey())
-    };
+    let data = loadLocal();
+    let activeTab = 'today';
+    let activePerson = 'Salman';
+    let activeDate = todayISO();
+    let activeCategory = 'All';
+    let collapsedCats = {};
+    let reviewMode = 'weekly';
+    let moneyMonth = activeDate.slice(0, 7);
 
-    function persist() {
-      data.updatedAt = Date.now();
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-      } catch (e) {
-        showToast('Storage full — please export backup', true);
-      }
-      if (sharedDocRef && !isRemoteUpdate) {
-        setDoc(sharedDocRef, data).then(function () {
-          setSyncStatus('Synced', true);
-        }).catch(function () {
-          setSyncStatus('Offline', false);
-        });
+    let db = null;
+    let salmanDocRef = null;
+    let musuDocRef = null;
+    let sharedExtrasRef = null;
+
+    function setSyncStatus(label, isSynced) {
+      const pill = document.getElementById('sync-pill');
+      const txt = document.getElementById('sync-text');
+      if (!pill || !txt) return;
+      txt.textContent = label;
+      pill.classList.toggle('synced', !!isSynced);
+    }
+
+    function saveLocal() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch {}
+    }
+
+    function extractPersonLogs(person) {
+      const out = {};
+      Object.keys(data.dailyLogs || {}).forEach(date => {
+        if (data.dailyLogs[date] && data.dailyLogs[date][person]) {
+          out[date] = data.dailyLogs[date][person];
+        }
+      });
+      return out;
+    }
+
+    function persistPerson(person) {
+      saveLocal();
+      const ref = person === 'Salman' ? salmanDocRef : musuDocRef;
+      if (ref) {
+        setDoc(ref, { logs: extractPersonLogs(person) })
+          .then(() => setSyncStatus('Synced', true))
+          .catch(() => setSyncStatus('Offline', false));
       }
     }
 
-    function showToast(msg, isDanger) {
-      const root = document.getElementById('toast-root');
-      if (!root) return;
-      const el = document.createElement('div');
-      el.className = 'toast' + (isDanger ? ' danger' : '');
+    function persistExtras() {
+      saveLocal();
+      if (sharedExtrasRef) {
+        setDoc(sharedExtrasRef, {
+          weights: data.weights,
+          workouts: data.workouts,
+          studies: data.studies,
+          goals: data.goals,
+          moneyEntries: data.moneyEntries,
+          savingsTargets: data.savingsTargets,
+          reflections: data.reflections
+        })
+          .then(() => setSyncStatus('Synced', true))
+          .catch(() => setSyncStatus('Offline', false));
+      }
+    }
+
+    function persistAll() {
+      persistPerson('Salman');
+      persistPerson('Musu');
+      persistExtras();
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-root');
+      if (!el) return;
       el.textContent = msg;
-      root.appendChild(el);
-      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2300);
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '').replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    function ensureDay(date, person) {
+      if (!data.dailyLogs[date]) data.dailyLogs[date] = {};
+      if (!data.dailyLogs[date][person]) {
+        data.dailyLogs[date][person] = {
+          sleepHours: 0,
+          waterGlasses: 0,
+          proteinChecked: false,
+          balancedMealChecked: false,
+          tasks: DEFAULT_TASKS[person].map((t, i) => ({
+            id: `${person}_${date}_def_${i}`,
+            category: t.category,
+            title: t.title,
+            done: false
+          }))
+        };
+      }
+      return data.dailyLogs[date][person];
+    }
+
+    function getDayStats(date, person) {
+      const list = person === 'Both' ? PEOPLE : [person];
+      let done = 0, total = 0, water = 0, sleepSum = 0, sleepCount = 0, prayersDone = 0, prayersTotal = 0;
+      list.forEach(p => {
+        const d = ensureDay(date, p);
+        d.tasks.forEach(t => {
+          total++;
+          if (t.done) done++;
+          if (t.category === 'Prayer') { prayersTotal++; if (t.done) prayersDone++; }
+        });
+        water += Number(d.waterGlasses || 0);
+        if (Number(d.sleepHours) > 0) { sleepSum += Number(d.sleepHours); sleepCount++; }
+      });
+      return {
+        done,
+        total,
+        pct: total ? Math.round((done / total) * 100) : 0,
+        water: list.length === 1 ? water : (water / list.length).toFixed(1),
+        sleep: sleepCount ? (sleepSum / sleepCount).toFixed(1) : '0',
+        prayersDone,
+        prayersTotal
+      };
+    }
+
+    function shiftDate(iso, days) {
+      const d = new Date(iso + 'T12:00:00');
+      d.setDate(d.getDate() + days);
+      return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function formatDateLong(iso) {
+      const d = new Date(iso + 'T12:00:00');
+      return d.toLocaleDateString('en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+    }
+
+    function greeting() {
+      const h = new Date().getHours();
+      if (h < 12) return 'Good morning';
+      if (h < 17) return 'Good afternoon';
+      return 'Good evening';
     }
 
     function openModal(html) {
-      const root = document.getElementById('modal-root');
-      root.innerHTML = '<div class="modal-panel">' + html + '</div>';
-      root.classList.remove('hidden');
-      root.onclick = function (e) { if (e.target === root) closeModal(); };
+      const bd = document.getElementById('modal-backdrop');
+      const sh = document.getElementById('modal-sheet');
+      sh.innerHTML = html;
+      bd.classList.add('open');
     }
-
     function closeModal() {
-      const root = document.getElementById('modal-root');
-      root.classList.add('hidden');
-      root.innerHTML = '';
+      document.getElementById('modal-backdrop').classList.remove('open');
+    }
+    document.getElementById('modal-backdrop').addEventListener('click', e => {
+      if (e.target.id === 'modal-backdrop') closeModal();
+    });
+
+    function renderRing(pct) {
+      const r = 28;
+      const c = 2 * Math.PI * r;
+      const off = c - (pct / 100) * c;
+      return `
+        <div class="ring-wrap">
+          <svg width="68" height="68" viewBox="0 0 68 68">
+            <circle cx="34" cy="34" r="${r}" fill="none" stroke="#322842" stroke-width="6"/>
+            <circle cx="34" cy="34" r="${r}" fill="none" stroke="#82A690" stroke-width="6" stroke-linecap="round"
+              stroke-dasharray="${c}" stroke-dashoffset="${off}" transform="rotate(-90 34 34)"/>
+          </svg>
+          <div class="ring-label">${pct}%</div>
+        </div>
+      `;
     }
 
-    function getLog(dateKey, person) {
-      const id = dateKey + '_' + person;
-      if (!data.dailyLogs[id]) {
-        data.dailyLogs[id] = {
-          date: dateKey,
-          person: person,
-          sleepHours: '',
-          water: 0,
-          proteinMeal: false,
-          balancedMeal: false,
-          tasks: DEFAULT_TASKS[person].map(function (t, i) {
-            return { id: 'def_' + person + '_' + i, category: t.category, title: t.title, done: false };
-          })
-        };
+    function renderToday(main) {
+      const stats = getDayStats(activeDate, activePerson);
+      const sal = getDayStats(activeDate, 'Salman');
+      const mus = getDayStats(activeDate, 'Musu');
+      const targetPeople = activePerson === 'Both' ? PEOPLE : [activePerson];
+
+      let html = `
+        <div class="card hero-card">
+          <div>
+            <h2 class="hero-greeting">${greeting()}, ${activePerson === 'Both' ? 'Salman & Musu' : activePerson}</h2>
+            <p class="hero-date">${formatDateLong(activeDate)} • ${stats.done}/${stats.total} completed</p>
+          </div>
+          ${renderRing(stats.pct)}
+        </div>
+
+        <div class="grid-2">
+          <div class="stat-tile">
+            <div class="stat-label">Salman</div>
+            <div class="stat-value">${sal.pct}%</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${sal.pct}%"></div></div>
+            <div class="stat-meta">${sal.done}/${sal.total} tasks</div>
+          </div>
+          <div class="stat-tile">
+            <div class="stat-label">Musu</div>
+            <div class="stat-value">${mus.pct}%</div>
+            <div class="progress-track"><div class="progress-fill accent" style="width:${mus.pct}%"></div></div>
+            <div class="stat-meta">${mus.done}/${mus.total} tasks</div>
+          </div>
+        </div>
+      `;
+
+      if (activePerson !== 'Both') {
+        const dayObj = ensureDay(activeDate, activePerson);
+        html += `
+          <div class="grid-3">
+            <div class="stat-tile">
+              <div class="stat-label">Sleep (hrs)</div>
+              <div class="stepper">
+                <button class="step-btn" data-sleep="-0.5">−</button>
+                <span style="font-weight:700">${dayObj.sleepHours || 0}</span>
+                <button class="step-btn" data-sleep="0.5">+</button>
+              </div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Water (glasses)</div>
+              <div class="stepper">
+                <button class="step-btn" data-water="-1">−</button>
+                <span style="font-weight:700">${dayObj.waterGlasses || 0}</span>
+                <button class="step-btn" data-water="1">+</button>
+              </div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-label">Prayers</div>
+              <div class="stat-value" style="margin-top:4px">${stats.prayersDone}/${stats.prayersTotal}</div>
+            </div>
+          </div>
+        `;
       }
-      return data.dailyLogs[id];
-    }
 
-    /* Bottom Navigation */
-    function renderNav() {
-      const nav = document.getElementById('bottom-nav');
-      nav.innerHTML = NAV_ITEMS.map(function (it) {
-        return '<button data-tab="' + it.id + '" class="' + (ui.tab === it.id ? 'active' : '') + '">' +
-          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="width:20px;height:20px;">' + it.icon + '</svg>' +
-          '<span>' + it.label + '</span></button>';
-      }).join('');
-      nav.querySelectorAll('[data-tab]').forEach(function (btn) {
-        btn.onclick = function () {
-          ui.tab = btn.getAttribute('data-tab');
-          window.scrollTo(0, 0);
-          render();
-        };
-      });
-    }
+      html += `
+        <div class="chips-row">
+          ${['All', ...TASK_CATEGORIES].map(cat => `<button class="chip ${activeCategory === cat ? 'active' : ''}" data-cat="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`).join('')}
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <span style="font-size:13px;font-weight:700;color:var(--muted)">Daily Checklist</span>
+          <button id="add-task-btn" class="btn btn-primary" style="padding:7px 12px;font-size:12px;">+ Add Task</button>
+        </div>
+      `;
 
-    /* Master Render */
-    function render() {
-      renderNav();
-      const root = document.getElementById('view-root');
-      if (ui.tab === 'today') renderToday(root);
-      else if (ui.tab === 'health') renderHealth(root);
-      else if (ui.tab === 'growth') renderGrowth(root);
-      else if (ui.tab === 'money') renderMoney(root);
-      else if (ui.tab === 'review') renderReview(root);
-    }
-
-    /* ================= A. TODAY ================= */
-    function renderToday(el) {
-      const sLog = getLog(ui.date, 'Salman');
-      const mLog = getLog(ui.date, 'Musu');
-      const sDone = sLog.tasks.filter(function (t) { return t.done; }).length;
-      const mDone = mLog.tasks.filter(function (t) { return t.done; }).length;
-      const totalDone = sDone + mDone;
-      const totalAll = sLog.tasks.length + mLog.tasks.length;
-      const pct = totalAll ? Math.round((totalDone / totalAll) * 100) : 0;
-      const dash = (pct / 100) * 169.6;
-
-      const visible = ui.person === 'Both' ? PEOPLE : [ui.person];
-      const filterCats = ['All'].concat(TASK_CATEGORIES);
-
-      let html = '' +
-        '<div class="toolbar">' +
-          '<div class="segmented" id="person-switch">' +
-            ['Salman', 'Musu', 'Both'].map(function (p) {
-              return '<button data-person="' + p + '" class="' + (ui.person === p ? 'active' : '') + '">' + p + '</button>';
-            }).join('') +
-          '</div>' +
-          '<div class="date-bar">' +
-            '<button class="nav-arrow" id="prev-day" aria-label="Previous day">‹</button>' +
-            '<input type="date" id="today-date-input" value="' + ui.date + '" aria-label="Select date" />' +
-            '<button class="nav-arrow" id="next-day" aria-label="Next day">›</button>' +
-          '</div>' +
-        '</div>' +
-
-        '<section class="card">' +
-          '<div class="row">' +
-            '<div>' +
-              '<div class="xs accent" style="font-weight:600;">Assalamu Alaikum</div>' +
-              '<h2 class="h2">' + formatDate(ui.date) + '</h2>' +
-              '<div class="small muted">' + totalDone + '/' + totalAll + ' done • Salman ' + sDone + '/' + sLog.tasks.length + ' • Musu ' + mDone + '/' + mLog.tasks.length + '</div>' +
-            '</div>' +
-            '<div class="ring-wrap">' +
-              '<svg width="64" height="64" viewBox="0 0 64 64" style="width:64px;height:64px;">' +
-                '<circle cx="32" cy="32" r="27" fill="none" stroke="#322842" stroke-width="6"></circle>' +
-                '<circle cx="32" cy="32" r="27" fill="none" stroke="#82A690" stroke-width="6" stroke-linecap="round" stroke-dasharray="' + dash + ' 169.6"></circle>' +
-              '</svg>' +
-              '<span class="ring-label">' + pct + '%</span>' +
-            '</div>' +
-          '</div>' +
-        '</section>' +
-
-        '<div class="chips-row">' +
-          filterCats.map(function (c) {
-            return '<button class="chip ' + (ui.categoryFilter === c ? 'active' : '') + '" data-cat="' + esc(c) + '">' + esc(c) + '</button>';
-          }).join('') +
-        '</div>';
-
-      visible.forEach(function (person) {
-        const log = person === 'Salman' ? sLog : mLog;
-        const grouped = {};
-        log.tasks.forEach(function (t) {
-          if (ui.categoryFilter !== 'All' && t.category !== ui.categoryFilter) return;
-          if (!grouped[t.category]) grouped[t.category] = [];
-          grouped[t.category].push(t);
-        });
-        const cats = TASK_CATEGORIES.filter(function (c) { return grouped[c] && grouped[c].length; });
-
-        html += '<section class="card">' +
-          '<div class="row mb-3">' +
-            '<div>' +
-              '<h3 class="h3">' + person + '</h3>' +
-              '<div class="xs muted">' + (person === 'Salman' ? 'Madrasa 5:45 AM • Work 10 AM – 10/11 PM' : 'Leave 6:50 AM • College 8 AM – 4:30 PM') + '</div>' +
-            '</div>' +
-            '<button class="btn btn-soft btn-sm" data-add-task="' + person + '">+ Task</button>' +
-          '</div>' +
-
-          '<div class="grid-2 mb-3">' +
-            '<div class="stat-box">' +
-              '<span class="xs muted">Sleep (hrs)</span>' +
-              '<input type="number" step="0.5" min="0" max="24" placeholder="7.0" data-sleep="' + person + '" value="' + esc(log.sleepHours) + '" style="background:transparent;border:none;outline:none;text-align:center;font-size:16px;font-weight:700;width:70px;" />' +
-            '</div>' +
-            '<div class="stat-box">' +
-              '<span class="xs muted">Water (glasses)</span>' +
-              '<div class="water-ctrl">' +
-                '<button class="mini-btn" data-wdec="' + person + '">−</button>' +
-                '<span class="stat-val">' + Number(log.water || 0) + '</span>' +
-                '<button class="mini-btn" data-winc="' + person + '">+</button>' +
-              '</div>' +
-            '</div>' +
-          '</div>';
-
-        if (!cats.length) {
-          html += '<div class="empty-state">No tasks in this category.</div>';
+      targetPeople.forEach(p => {
+        const dayObj = ensureDay(activeDate, p);
+        const filtered = dayObj.tasks.filter(t => activeCategory === 'All' || t.category === activeCategory);
+        html += `<div class="card"><div class="card-header" style="margin-bottom:4px"><div><h3 class="card-title">${p}'s Checklist</h3></div><span class="badge sage">${getDayStats(activeDate, p).pct}%</span></div>`;
+        if (!filtered.length) {
+          html += `<div class="empty-state">No tasks in this category.</div>`;
         } else {
-          cats.forEach(function (cat) {
-            const items = grouped[cat];
-            const doneCount = items.filter(function (t) { return t.done; }).length;
-            const cKey = person + '|' + cat;
-            const isCol = !!ui.collapsedCats[cKey];
-            html += '<div class="cat-group">' +
-              '<button class="cat-head" data-toggle-cat="' + esc(cKey) + '">' +
-                '<span class="cat-title">' + esc(cat) + '</span>' +
-                '<span class="cat-badge ' + (doneCount === items.length ? 'complete' : '') + '">' + doneCount + '/' + items.length + '</span>' +
-              '</button>';
-            if (!isCol) {
-              html += '<div class="cat-body">' +
-                items.map(function (t) {
-                  return '<div class="task-item">' +
-                    '<button class="task-check ' + (t.done ? 'done' : '') + '" data-toggle="' + person + '|' + esc(t.id) + '" aria-label="Toggle task">' +
-                      (t.done ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:13px;height:13px;"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
-                    '</button>' +
-                    '<span class="task-text ' + (t.done ? 'done' : '') + '">' + esc(t.title) + '</span>' +
-                    '<button class="muted" data-edit-task="' + person + '|' + esc(t.id) + '" aria-label="Edit task" style="padding:4px;">' +
-                      '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:13px;height:13px;"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>' +
-                    '</button>' +
-                    '<button class="muted" data-del-task="' + person + '|' + esc(t.id) + '" aria-label="Delete task" style="padding:4px;">' +
-                      '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>' +
-                    '</button>' +
-                  '</div>';
-                }).join('') +
-              '</div>';
-            }
-            html += '</div>';
+          const cats = [...new Set(filtered.map(t => t.category))];
+          cats.forEach(cat => {
+            const list = filtered.filter(t => t.category === cat);
+            const doneCount = list.filter(t => t.done).length;
+            const key = `${p}_${cat}`;
+            const isCol = !!collapsedCats[key];
+            html += `
+              <div class="cat-group">
+                <button class="cat-header" data-toggle-cat="${escapeHtml(key)}">
+                  <span>${escapeHtml(cat)}</span>
+                  <span>${doneCount}/${list.length} ${isCol ? '▸' : '▾'}</span>
+                </button>
+                ${isCol ? '' : `<div class="task-list">
+                  ${list.map(t => `
+                    <div class="task-item ${t.done ? 'done' : ''}">
+                      <button class="task-check" data-check="${p}::${t.id}" aria-label="Toggle task">✓</button>
+                      <div class="task-title">${escapeHtml(t.title)}</div>
+                      <div class="task-actions">
+                        <button class="mini-btn" data-edit-task="${p}::${t.id}">Edit</button>
+                        <button class="mini-btn danger" data-del-task="${p}::${t.id}">×</button>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>`}
+              </div>
+            `;
           });
         }
-
-        html += '</section>';
+        html += `</div>`;
       });
 
-      el.innerHTML = html;
+      main.innerHTML = html;
 
-      el.querySelectorAll('[data-person]').forEach(function (b) {
-        b.onclick = function () { ui.person = b.getAttribute('data-person'); render(); };
-      });
-      document.getElementById('prev-day').onclick = function () { ui.date = addDays(ui.date, -1); render(); };
-      document.getElementById('next-day').onclick = function () { ui.date = addDays(ui.date, 1); render(); };
-      document.getElementById('today-date-input').onchange = function (e) { if (e.target.value) { ui.date = e.target.value; render(); } };
-
-      el.querySelectorAll('[data-cat]').forEach(function (b) {
-        b.onclick = function () { ui.categoryFilter = b.getAttribute('data-cat'); render(); };
-      });
-      el.querySelectorAll('[data-toggle-cat]').forEach(function (b) {
-        b.onclick = function () {
-          const k = b.getAttribute('data-toggle-cat');
-          ui.collapsedCats[k] = !ui.collapsedCats[k];
-          render();
+      main.querySelectorAll('[data-sleep]').forEach(b => b.addEventListener('click', () => {
+        const d = ensureDay(activeDate, activePerson);
+        d.sleepHours = Math.max(0, Math.min(24, Number((Number(d.sleepHours || 0) + Number(b.dataset.sleep)).toFixed(1))));
+        persistPerson(activePerson); render();
+      }));
+      main.querySelectorAll('[data-water]').forEach(b => b.addEventListener('click', () => {
+        const d = ensureDay(activeDate, activePerson);
+        d.waterGlasses = Math.max(0, Math.min(30, Number(d.waterGlasses || 0) + Number(b.dataset.water)));
+        persistPerson(activePerson); render();
+      }));
+      main.querySelectorAll('[data-cat]').forEach(b => b.addEventListener('click', () => {
+        activeCategory = b.dataset.cat; render();
+      }));
+      main.querySelectorAll('[data-toggle-cat]').forEach(b => b.addEventListener('click', () => {
+        const k = b.dataset.toggleCat; collapsedCats[k] = !collapsedCats[k]; render();
+      }));
+      main.querySelectorAll('[data-check]').forEach(b => b.addEventListener('click', () => {
+        const [p, id] = b.dataset.check.split('::');
+        const t = ensureDay(activeDate, p).tasks.find(x => x.id === id);
+        if (t) { t.done = !t.done; persistPerson(p); render(); }
+      }));
+      main.querySelectorAll('[data-del-task]').forEach(b => b.addEventListener('click', () => {
+        const [p, id] = b.dataset.delTask.split('::');
+        const d = ensureDay(activeDate, p);
+        d.tasks = d.tasks.filter(x => x.id !== id);
+        persistPerson(p); render(); showToast('Task removed');
+      }));
+      main.querySelectorAll('[data-edit-task]').forEach(b => b.addEventListener('click', () => {
+        const [p, id] = b.dataset.editTask.split('::');
+        const t = ensureDay(activeDate, p).tasks.find(x => x.id === id);
+        if (!t) return;
+        openModal(`
+          <h3 class="card-title" style="margin-bottom:12px">Edit Task (${p})</h3>
+          <div class="form-grid">
+            <div class="field"><label>Task Title</label><input id="m-task-title" value="${escapeHtml(t.title)}"/></div>
+            <div class="field"><label>Category</label><select id="m-task-cat">${TASK_CATEGORIES.map(c => `<option ${c===t.category?'selected':''}>${escapeHtml(c)}</option>`).join('')}</select></div>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <button class="btn btn-secondary btn-full" id="m-cancel">Cancel</button>
+              <button class="btn btn-primary btn-full" id="m-save">Save</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('m-cancel').onclick = closeModal;
+        document.getElementById('m-save').onclick = () => {
+          const val = document.getElementById('m-task-title').value.trim();
+          if (!val) return;
+          t.title = val; t.category = document.getElementById('m-task-cat').value;
+          persistPerson(p); closeModal(); render(); showToast('Task updated');
         };
-      });
-      el.querySelectorAll('[data-sleep]').forEach(function (inp) {
-        inp.onchange = function () {
-          const p = inp.getAttribute('data-sleep');
-          const log = getLog(ui.date, p);
-          const val = inp.value.trim();
-          if (val !== '' && (isNaN(Number(val)) || Number(val) < 0 || Number(val) > 24)) {
-            showToast('Enter sleep hours between 0 and 24', true);
-            return;
-          }
-          log.sleepHours = val === '' ? '' : Number(val);
-          persist();
-          showToast('Sleep saved');
-        };
-      });
-      el.querySelectorAll('[data-winc]').forEach(function (b) {
-        b.onclick = function () {
-          const log = getLog(ui.date, b.getAttribute('data-winc'));
-          log.water = Math.min(30, Number(log.water || 0) + 1);
-          persist();
-          render();
-        };
-      });
-      el.querySelectorAll('[data-wdec]').forEach(function (b) {
-        b.onclick = function () {
-          const log = getLog(ui.date, b.getAttribute('data-wdec'));
-          log.water = Math.max(0, Number(log.water || 0) - 1);
-          persist();
-          render();
-        };
-      });
-      el.querySelectorAll('[data-toggle]').forEach(function (b) {
-        b.onclick = function () {
-          const parts = b.getAttribute('data-toggle').split('|');
-          const log = getLog(ui.date, parts[0]);
-          const task = log.tasks.find(function (t) { return t.id === parts[1]; });
-          if (task) task.done = !task.done;
-          persist();
-          render();
-        };
-      });
-      el.querySelectorAll('[data-edit-task]').forEach(function (b) {
-        b.onclick = function () {
-          const parts = b.getAttribute('data-edit-task').split('|');
-          openEditTaskModal(parts[0], parts[1]);
-        };
-      });
-      el.querySelectorAll('[data-del-task]').forEach(function (b) {
-        b.onclick = function () {
-          const parts = b.getAttribute('data-del-task').split('|');
-          const log = getLog(ui.date, parts[0]);
-          log.tasks = log.tasks.filter(function (t) { return t.id !== parts[1]; });
-          persist();
-          render();
-          showToast('Task removed');
-        };
-      });
-      el.querySelectorAll('[data-add-task]').forEach(function (b) {
-        b.onclick = function () { openAddTaskModal(b.getAttribute('data-add-task')); };
-      });
-    }
-
-    function openAddTaskModal(person) {
-      openModal(
-        '<h3 class="h3 mb-3">Add Custom Task (' + person + ')</h3>' +
-        '<div class="stack">' +
-          '<div><label class="label">Task Title</label><input id="tm-title" class="input" placeholder="e.g. Evening walk" /></div>' +
-          '<div><label class="label">Category</label><select id="tm-cat" class="input">' +
-            TASK_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '"' + (c === 'Custom' ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') +
-          '</select></div>' +
-          '<div class="row mt-2" style="justify-content:flex-end;">' +
-            '<button id="tm-cancel" class="btn btn-soft btn-sm">Cancel</button>' +
-            '<button id="tm-save" class="btn btn-primary btn-sm">Add Task</button>' +
-          '</div>' +
-        '</div>'
-      );
-      document.getElementById('tm-cancel').onclick = closeModal;
-      document.getElementById('tm-save').onclick = function () {
-        const title = document.getElementById('tm-title').value.trim();
-        const cat = document.getElementById('tm-cat').value;
-        if (!title) { showToast('Enter a task title', true); return; }
-        const log = getLog(ui.date, person);
-        log.tasks.push({ id: uid(), category: cat, title: title, done: false });
-        persist();
-        closeModal();
-        render();
-        showToast('Task added');
-      };
-    }
-
-    function openEditTaskModal(person, taskId) {
-      const log = getLog(ui.date, person);
-      const task = log.tasks.find(function (t) { return t.id === taskId; });
-      if (!task) return;
-      openModal(
-        '<h3 class="h3 mb-3">Edit Task (' + person + ')</h3>' +
-        '<div class="stack">' +
-          '<div><label class="label">Task Title</label><input id="et-title" class="input" value="' + esc(task.title) + '" /></div>' +
-          '<div><label class="label">Category</label><select id="et-cat" class="input">' +
-            TASK_CATEGORIES.map(function (c) { return '<option value="' + esc(c) + '"' + (c === task.category ? ' selected' : '') + '>' + esc(c) + '</option>'; }).join('') +
-          '</select></div>' +
-          '<div class="row mt-2" style="justify-content:flex-end;">' +
-            '<button id="et-cancel" class="btn btn-soft btn-sm">Cancel</button>' +
-            '<button id="et-save" class="btn btn-primary btn-sm">Save</button>' +
-          '</div>' +
-        '</div>'
-      );
-      document.getElementById('et-cancel').onclick = closeModal;
-      document.getElementById('et-save').onclick = function () {
-        const title = document.getElementById('et-title').value.trim();
-        if (!title) { showToast('Enter a task title', true); return; }
-        task.title = title;
-        task.category = document.getElementById('et-cat').value;
-        persist();
-        closeModal();
-        render();
-        showToast('Task updated');
-      };
-    }
-
-    /* ================= B. HEALTH ================= */
-    function renderHealth(el) {
-      const weights = data.weights.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
-      const workouts = data.workouts.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
-      const sLog = getLog(ui.date, 'Salman');
-      const mLog = getLog(ui.date, 'Musu');
-
-      function latestStats(person) {
-        const list = weights.filter(function (w) { return w.person === person; });
-        if (!list.length) return { latest: '—', diff: 'No logs yet' };
-        const latest = Number(list[0].weight).toFixed(1) + ' kg';
-        if (list.length < 2) return { latest: latest, diff: 'First entry' };
-        const d = Number(list[0].weight) - Number(list[1].weight);
-        return { latest: latest, diff: (d >= 0 ? '+' : '') + d.toFixed(1) + ' kg vs prev' };
-      }
-      const sW = latestStats('Salman');
-      const mW = latestStats('Musu');
-
-      el.innerHTML =
-        '<section class="card">' +
-          '<h2 class="h2 mb-2">Health & Recovery</h2>' +
-          '<div class="grid-2 mb-3">' +
-            '<div class="stat-box"><span class="xs muted">Salman Latest</span><span class="stat-val">' + sW.latest + '</span><span class="xs done-text">' + sW.diff + '</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Musu Latest</span><span class="stat-val">' + mW.latest + '</span><span class="xs done-text">' + mW.diff + '</span></div>' +
-          '</div>' +
-          '<div class="grid-2 mb-3">' +
-            '<div class="stat-box"><span class="xs muted">Salman Today</span><span class="small">' + (sLog.sleepHours ? sLog.sleepHours + 'h sleep' : 'No sleep') + ' • ' + Number(sLog.water || 0) + ' water</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Musu Today</span><span class="small">' + (mLog.sleepHours ? mLog.sleepHours + 'h sleep' : 'No sleep') + ' • ' + Number(mLog.water || 0) + ' water</span></div>' +
-          '</div>' +
-          '<div class="xs muted mb-2">Daily Meal & Protein Check-ins (' + ui.date + ')</div>' +
-          '<div class="row-wrap">' +
-            '<button class="btn btn-sm ' + (sLog.proteinMeal ? 'btn-done' : 'btn-soft') + '" data-meal="Salman|proteinMeal">' + (sLog.proteinMeal ? '✓ ' : '') + 'Salman Protein</button>' +
-            '<button class="btn btn-sm ' + (sLog.balancedMeal ? 'btn-done' : 'btn-soft') + '" data-meal="Salman|balancedMeal">' + (sLog.balancedMeal ? '✓ ' : '') + 'Salman Balanced</button>' +
-            '<button class="btn btn-sm ' + (mLog.proteinMeal ? 'btn-done' : 'btn-soft') + '" data-meal="Musu|proteinMeal">' + (mLog.proteinMeal ? '✓ ' : '') + 'Musu Protein</button>' +
-            '<button class="btn btn-sm ' + (mLog.balancedMeal ? 'btn-done' : 'btn-soft') + '" data-meal="Musu|balancedMeal">' + (mLog.balancedMeal ? '✓ ' : '') + 'Musu Balanced</button>' +
-          '</div>' +
-        '</section>' +
-
-        '<section class="card">' +
-          '<h3 class="h3 mb-3">Log Weight</h3>' +
-          '<form id="weight-form" class="stack">' +
-            '<div class="grid-2">' +
-              '<div><label class="label">Person</label><select id="w-person" class="input"><option>Salman</option><option>Musu</option></select></div>' +
-              '<div><label class="label">Date</label><input id="w-date" type="date" class="input" value="' + ui.date + '" /></div>' +
-            '</div>' +
-            '<div class="row">' +
-              '<div style="flex:1;"><label class="label">Weight (kg)</label><input id="w-val" type="number" step="0.1" min="20" max="250" class="input" placeholder="e.g. 58.5" required /></div>' +
-              '<button type="submit" class="btn btn-primary" style="margin-top:18px;">Save Weight</button>' +
-            '</div>' +
-          '</form>' +
-          '<div class="mt-3">' +
-            (weights.length === 0 ? '<div class="empty-state">No weight logs yet.</div>' :
-              '<div class="stack">' + weights.map(function (w) {
-                return '<div class="well row">' +
-                  '<div><strong>' + esc(w.person) + '</strong> • ' + Number(w.weight).toFixed(1) + ' kg<div class="xs muted">' + esc(w.date) + '</div></div>' +
-                  '<button class="btn btn-danger btn-sm" data-del-w="' + esc(w.id) + '">Delete</button>' +
-                '</div>';
-              }).join('') + '</div>') +
-          '</div>' +
-        '</section>' +
-
-        '<section class="card">' +
-          '<h3 class="h3 mb-3">Log Workout</h3>' +
-          '<form id="workout-form" class="stack">' +
-            '<div class="grid-2">' +
-              '<div><label class="label">Person</label><select id="wo-person" class="input"><option>Salman</option><option>Musu</option></select></div>' +
-              '<div><label class="label">Date</label><input id="wo-date" type="date" class="input" value="' + ui.date + '" /></div>' +
-            '</div>' +
-            '<div><label class="label">Workout Type</label><input id="wo-type" class="input" placeholder="e.g. Glute bridges & squats / Walk" required /></div>' +
-            '<div><label class="label">Notes (optional)</label><input id="wo-notes" class="input" placeholder="How did recovery feel?" /></div>' +
-            '<button type="submit" class="btn btn-primary btn-full">Save Workout</button>' +
-          '</form>' +
-          '<div class="mt-3">' +
-            (workouts.length === 0 ? '<div class="empty-state">No workouts logged yet.</div>' :
-              '<div class="stack">' + workouts.map(function (wo) {
-                return '<div class="well row">' +
-                  '<div><strong>' + esc(wo.person) + '</strong> • ' + esc(wo.type) + '<div class="xs muted">' + esc(wo.date) + (wo.notes ? ' • ' + esc(wo.notes) : '') + '</div></div>' +
-                  '<button class="btn btn-danger btn-sm" data-del-wo="' + esc(wo.id) + '">Delete</button>' +
-                '</div>';
-              }).join('') + '</div>') +
-          '</div>' +
-        '</section>';
-
-      el.querySelectorAll('[data-meal]').forEach(function (b) {
-        b.onclick = function () {
-          const p = b.getAttribute('data-meal').split('|');
-          const log = getLog(ui.date, p[0]);
-          log[p[1]] = !log[p[1]];
-          persist();
-          render();
-          showToast('Meal check-in updated');
-        };
-      });
-
-      document.getElementById('weight-form').onsubmit = function (e) {
-        e.preventDefault();
-        const val = Number(document.getElementById('w-val').value);
-        if (!val || val < 20 || val > 250) { showToast('Enter a valid weight (20–250 kg)', true); return; }
-        data.weights.push({
-          id: uid(),
-          person: document.getElementById('w-person').value,
-          date: document.getElementById('w-date').value || ui.date,
-          weight: val
-        });
-        persist();
-        render();
-        showToast('Weight saved');
-      };
-
-      document.getElementById('workout-form').onsubmit = function (e) {
-        e.preventDefault();
-        const type = document.getElementById('wo-type').value.trim();
-        if (!type) { showToast('Enter a workout type', true); return; }
-        data.workouts.push({
-          id: uid(),
-          person: document.getElementById('wo-person').value,
-          date: document.getElementById('wo-date').value || ui.date,
-          type: type,
-          notes: document.getElementById('wo-notes').value.trim()
-        });
-        persist();
-        render();
-        showToast('Workout saved');
-      };
-
-      el.querySelectorAll('[data-del-w]').forEach(function (b) {
-        b.onclick = function () {
-          const id = b.getAttribute('data-del-w');
-          data.weights = data.weights.filter(function (x) { return x.id !== id; });
-          persist();
-          render();
-          showToast('Weight entry deleted');
-        };
-      });
-
-      el.querySelectorAll('[data-del-wo]').forEach(function (b) {
-        b.onclick = function () {
-          const id = b.getAttribute('data-del-wo');
-          data.workouts = data.workouts.filter(function (x) { return x.id !== id; });
-          persist();
-          render();
-          showToast('Workout deleted');
+      }));
+      document.getElementById('add-task-btn').addEventListener('click', () => {
+        const defP = activePerson === 'Both' ? 'Salman' : activePerson;
+        openModal(`
+          <h3 class="card-title" style="margin-bottom:12px">Add Custom Task</h3>
+          <div class="form-grid">
+            <div class="field"><label>Person</label><select id="m-new-person"><option ${defP==='Salman'?'selected':''}>Salman</option><option ${defP==='Musu'?'selected':''}>Musu</option></select></div>
+            <div class="field"><label>Category</label><select id="m-new-cat">${TASK_CATEGORIES.map(c => `<option>${escapeHtml(c)}</option>`).join('')}</select></div>
+            <div class="field"><label>Task Title</label><input id="m-new-title" placeholder="e.g., Call family or stretch 10 min"/></div>
+            <div style="display:flex;gap:8px;margin-top:6px">
+              <button class="btn btn-secondary btn-full" id="m-cancel">Cancel</button>
+              <button class="btn btn-primary btn-full" id="m-save">Add Task</button>
+            </div>
+          </div>
+        `);
+        document.getElementById('m-cancel').onclick = closeModal;
+        document.getElementById('m-save').onclick = () => {
+          const title = document.getElementById('m-new-title').value.trim();
+          if (!title) return;
+          const p = document.getElementById('m-new-person').value;
+          const cat = document.getElementById('m-new-cat').value;
+          ensureDay(activeDate, p).tasks.push({ id: uid('task'), category: cat, title, done: false });
+          persistPerson(p); closeModal(); render(); showToast('Task added');
         };
       });
     }
 
-    /* ================= C. GROWTH ================= */
-    function renderGrowth(el) {
-      const weekDates = getWeekDates(getWeekStart(ui.date));
-      const sessions = data.studySessions.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
-      const weekMin = sessions.filter(function (s) { return weekDates.indexOf(s.date) !== -1; })
-        .reduce(function (sum, s) { return sum + Number(s.duration || 0); }, 0);
+    function renderHealth(main) {
+      const targetP = activePerson === 'Both' ? PEOPLE : [activePerson];
+      const weights = data.weights.filter(w => activePerson === 'Both' || w.person === activePerson).sort((a,b) => b.date.localeCompare(a.date));
+      const workouts = data.workouts.filter(w => activePerson === 'Both' || w.person === activePerson).sort((a,b) => b.date.localeCompare(a.date));
 
-      el.innerHTML =
-        '<div class="grid-2" style="margin-bottom:12px;">' +
-          '<div class="card" style="margin-bottom:0;">' +
-            '<h3 class="h3 mb-2">Salman</h3>' +
-            '<p class="xs muted" style="margin:0;">Sleep right after work → Fajr → Madrasa (5:45 AM) → Recovery sleep → Work (10 AM–10/11 PM) with balanced meals.</p>' +
-          '</div>' +
-          '<div class="card" style="margin-bottom:0;">' +
-            '<h3 class="h3 mb-2">Musu</h3>' +
-            '<p class="xs muted" style="margin:0;">Leave 6:50 AM → College (8 AM–4:30 PM) → Home ~6 PM → 45–60 min study → Glute/posture fitness → Protect sleep.</p>' +
-          '</div>' +
-        '</div>' +
+      let html = `
+        <div class="note-box">
+          <strong>Gentle reminder:</strong> Sleep is a health priority, never a discipline flaw. Weight gain should be gradual with balanced food and protein—never a competition.
+        </div>
+      `;
 
-        '<section class="card">' +
-          '<div class="row mb-3">' +
-            '<h3 class="h3">Study Sessions</h3>' +
-            '<span class="xs done-text" style="font-weight:600;">This week: ' + weekMin + ' min (' + (weekMin / 60).toFixed(1) + 'h)</span>' +
-          '</div>' +
-          '<form id="study-form" class="stack">' +
-            '<div class="grid-2">' +
-              '<div><label class="label">Person</label><select id="st-person" class="input"><option>Salman</option><option>Musu</option></select></div>' +
-              '<div><label class="label">Date</label><input id="st-date" type="date" class="input" value="' + ui.date + '" /></div>' +
-            '</div>' +
-            '<div class="grid-2">' +
-              '<div><label class="label">Topic</label><input id="st-topic" class="input" placeholder="e.g. Revision" required /></div>' +
-              '<div><label class="label">Duration (min)</label><input id="st-dur" type="number" min="1" max="600" class="input" placeholder="25" required /></div>' +
-            '</div>' +
-            '<button type="submit" class="btn btn-primary btn-full">Save Study Session</button>' +
-          '</form>' +
-          '<div class="mt-3">' +
-            (sessions.length === 0 ? '<div class="empty-state">No study sessions logged yet.</div>' :
-              '<div class="stack">' + sessions.map(function (s) {
-                return '<div class="well row">' +
-                  '<div><strong>' + esc(s.topic) + '</strong><div class="xs muted">' + esc(s.person) + ' • ' + s.duration + ' min • ' + esc(s.date) + '</div></div>' +
-                  '<button class="btn btn-danger btn-sm" data-del-st="' + esc(s.id) + '">Delete</button>' +
-                '</div>';
-              }).join('') + '</div>') +
-          '</div>' +
-        '</section>' +
-
-        '<section class="card">' +
-          '<h3 class="h3 mb-3">Shared Goals</h3>' +
-          '<form id="goal-form" class="row mb-3">' +
-            '<input id="goal-title" class="input" placeholder="Add a shared goal together..." required />' +
-            '<button type="submit" class="btn btn-primary btn-sm">Add</button>' +
-          '</form>' +
-          (data.sharedGoals.length === 0 ? '<div class="empty-state">No shared goals yet.</div>' :
-            '<div class="stack">' + data.sharedGoals.map(function (g) {
-              return '<div class="task-item">' +
-                '<button class="task-check ' + (g.done ? 'done' : '') + '" data-tog-goal="' + esc(g.id) + '">' +
-                  (g.done ? '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" style="width:13px;height:13px;"><polyline points="20 6 9 17 4 12"/></svg>' : '') +
-                '</button>' +
-                '<span class="task-text ' + (g.done ? 'done' : '') + '">' + esc(g.title) + '</span>' +
-                '<button class="muted" data-del-goal="' + esc(g.id) + '" aria-label="Delete goal">' +
-                  '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>' +
-                '</button>' +
-              '</div>';
-            }).join('') + '</div>') +
-        '</section>';
-
-      document.getElementById('study-form').onsubmit = function (e) {
-        e.preventDefault();
-        const topic = document.getElementById('st-topic').value.trim();
-        const dur = Number(document.getElementById('st-dur').value);
-        if (!topic || !dur || dur <= 0) { showToast('Enter topic and valid minutes', true); return; }
-        data.studySessions.push({
-          id: uid(),
-          person: document.getElementById('st-person').value,
-          date: document.getElementById('st-date').value || ui.date,
-          topic: topic,
-          duration: dur
-        });
-        persist();
-        render();
-        showToast('Study session saved');
-      };
-
-      document.getElementById('goal-form').onsubmit = function (e) {
-        e.preventDefault();
-        const title = document.getElementById('goal-title').value.trim();
-        if (!title) return;
-        data.sharedGoals.push({ id: uid(), title: title, done: false });
-        persist();
-        render();
-        showToast('Shared goal added');
-      };
-
-      el.querySelectorAll('[data-tog-goal]').forEach(function (b) {
-        b.onclick = function () {
-          const id = b.getAttribute('data-tog-goal');
-          const g = data.sharedGoals.find(function (x) { return x.id === id; });
-          if (g) g.done = !g.done;
-          persist();
-          render();
-        };
+      targetP.forEach(p => {
+        const d = ensureDay(activeDate, p);
+        html += `
+          <div class="card">
+            <div class="card-header"><div><h3 class="card-title">${p}'s Daily Check-in</h3><p class="card-sub">${formatDateLong(activeDate)}</p></div></div>
+            <div class="grid-2">
+              <label class="row-item" style="cursor:pointer"><span class="row-title">Protein meal</span><input type="checkbox" style="width:20px;height:20px" data-prot="${p}" ${d.proteinChecked?'checked':''}/></label>
+              <label class="row-item" style="cursor:pointer"><span class="row-title">Balanced meals</span><input type="checkbox" style="width:20px;height:20px" data-bal="${p}" ${d.balancedMealChecked?'checked':''}/></label>
+            </div>
+          </div>
+        `;
       });
 
-      el.querySelectorAll('[data-del-goal]').forEach(function (b) {
-        b.onclick = function () {
-          const id = b.getAttribute('data-del-goal');
-          data.sharedGoals = data.sharedGoals.filter(function (x) { return x.id !== id; });
-          persist();
-          render();
-          showToast('Goal deleted');
-        };
-      });
+      html += `
+        <div class="card">
+          <div class="card-header"><div><h3 class="card-title">Weight History</h3><p class="card-sub">Gradual, healthy tracking</p></div><button id="add-weight-btn" class="btn btn-primary" style="padding:7px 12px;font-size:12px">+ Log Weight</button></div>
+          <div class="stack">
+            ${weights.length ? weights.slice(0, 15).map(w => `
+              <div class="row-item">
+                <div class="row-main"><div class="row-title">${escapeHtml(w.person)} — ${w.value} kg</div><div class="row-meta">${w.date}${w.note ? ' • ' + escapeHtml(w.note) : ''}</div></div>
+                <button class="mini-btn danger" data-del-weight="${w.id}">×</button>
+              </div>
+            `).join('') : `<div class="empty-state">No weight logs yet.</div>`}
+          </div>
+        </div>
 
-      el.querySelectorAll('[data-del-st]').forEach(function (b) {
-        b.onclick = function () {
-          const id = b.getAttribute('data-del-st');
-          data.studySessions = data.studySessions.filter(function (x) { return x.id !== id; });
-          persist();
-          render();
-          showToast('Study session deleted');
-        };
-      });
-    }
+        <div class="card">
+          <div class="card-header"><div><h3 class="card-title">Workouts & Movement</h3><p class="card-sub">Squats, glute bridges, lunges, mobility</p></div><button id="add-workout-btn" class="btn btn-primary" style="padding:7px 12px;font-size:12px">+ Log Workout</button></div>
+          <div class="stack">
+            ${workouts.length ? workouts.slice(0, 15).map(w => `
+              <div class="row-item">
+                <div class="row-main"><div class="row-title">${escapeHtml(w.title)}</div><div class="row-meta">${escapeHtml(w.person)} • ${w.date} • ${w.duration} min</div></div>
+                <button class="mini-btn danger" data-del-workout="${w.id}">×</button>
+              </div>
+            `).join('') : `<div class="empty-state">No workouts logged yet.</div>`}
+          </div>
+        </div>
+      `;
 
-    /* ================= D. MONEY ================= */
-    function renderMoney(el) {
-      const entries = data.moneyEntries.slice().sort(function (a, b) { return b.date.localeCompare(a.date); });
-      const monthEntries = entries.filter(function (e) { return getMonthKey(e.date) === ui.moneyMonth; });
-      const totalSaved = monthEntries.filter(function (e) { return e.type === 'saving'; }).reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
-      const totalSpent = monthEntries.filter(function (e) { return e.type === 'expense'; }).reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
-      const totalIncome = monthEntries.filter(function (e) { return e.type === 'income'; }).reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+      main.innerHTML = html;
 
-      const sSaved = monthEntries.filter(function (e) { return e.person === 'Salman' && e.type === 'saving'; }).reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
-      const mSaved = monthEntries.filter(function (e) { return e.person === 'Musu' && e.type === 'saving'; }).reduce(function (s, e) { return s + Number(e.amount || 0); }, 0);
+      main.querySelectorAll('[data-prot]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.prot).proteinChecked = el.checked; persistPerson(el.dataset.prot); });
+      main.querySelectorAll('[data-bal]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.bal).balancedMealChecked = el.checked; persistPerson(el.dataset.bal); });
+      main.querySelectorAll('[data-del-weight]').forEach(b => b.onclick = () => { data.weights = data.weights.filter(x => x.id !== b.dataset.delWeight); persistExtras(); render(); showToast('Weight removed'); });
+      main.querySelectorAll('[data-del-workout]').forEach(b => b.onclick = () => { data.workouts = data.workouts.filter(x => x.id !== b.dataset.delWorkout); persistExtras(); render(); showToast('Workout removed'); });
 
-      el.innerHTML =
-        '<section class="card">' +
-          '<div class="row mb-3">' +
-            '<h2 class="h2" style="margin:0;">Money</h2>' +
-            '<input type="month" id="money-month-input" class="input" style="width:auto;padding:6px 10px;font-size:12px;" value="' + ui.moneyMonth + '" />' +
-          '</div>' +
-          '<div class="grid-3 mb-2">' +
-            '<div class="stat-box"><span class="xs muted">Savings</span><span class="stat-val done-text">₹' + totalSaved.toFixed(0) + '</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Expenses</span><span class="stat-val danger-text">₹' + totalSpent.toFixed(0) + '</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Income</span><span class="stat-val accent">₹' + totalIncome.toFixed(0) + '</span></div>' +
-          '</div>' +
-          '<div class="grid-2">' +
-            '<div class="well row"><span class="xs muted">Salman saved</span><strong class="done-text">₹' + sSaved.toFixed(0) + '</strong></div>' +
-            '<div class="well row"><span class="xs muted">Musu saved</span><strong class="done-text">₹' + mSaved.toFixed(0) + '</strong></div>' +
-          '</div>' +
-        '</section>' +
-
-        '<section class="card">' +
-          '<h3 class="h3 mb-3">Add Money Entry</h3>' +
-          '<form id="money-form" class="stack">' +
-            '<div class="grid-2">' +
-              '<div><label class="label">Person</label><select id="me-person" class="input"><option>Salman</option><option>Musu</option></select></div>' +
-              '<div><label class="label">Type</label><select id="me-type" class="input"><option value="expense">Expense</option><option value="saving">Saving</option><option value="income">Income</option></select></div>' +
-            '</div>' +
-            '<div class="grid-2">' +
-              '<div><label class="label">Amount (₹)</label><input id="me-amt" type="number" step="0.01" min="0.01" class="input" placeholder="e.g. 250" required /></div>' +
-              '<div><label class="label">Category</label><select id="me-cat" class="input">' + MONEY_CATEGORIES.map(function (c) { return '<option>' + c + '</option>'; }).join('') + '</select></div>' +
-            '</div>' +
-            '<div class="grid-2">' +
-              '<div><label class="label">Date</label><input id="me-date" type="date" class="input" value="' + ui.date + '" /></div>' +
-              '<div><label class="label">Note (optional)</label><input id="me-note" class="input" placeholder="e.g. Lunch" /></div>' +
-            '</div>' +
-            '<button type="submit" class="btn btn-primary btn-full">Save Entry</button>' +
-          '</form>' +
-        '</section>' +
-
-        '<section class="card">' +
-          '<h3 class="h3 mb-3">Entries (' + formatMonth(ui.moneyMonth) + ')</h3>' +
-          (monthEntries.length === 0 ? '<div class="empty-state">No entries for ' + formatMonth(ui.moneyMonth) + '.</div>' :
-            '<div class="stack">' + monthEntries.map(function (e) {
-              const cls = e.type === 'saving' ? 'done-text' : e.type === 'expense' ? 'danger-text' : 'accent';
-              const sign = e.type === 'expense' ? '−' : '+';
-              return '<div class="well row">' +
-                '<div><strong>' + esc(e.category) + '</strong> • ' + esc(e.person) +
-                  '<div class="xs muted">' + esc(e.date) + ' • ' + esc(e.type) + (e.note ? ' • ' + esc(e.note) : '') + '</div>' +
-                '</div>' +
-                '<div class="row">' +
-                  '<strong class="' + cls + '">' + sign + '₹' + Number(e.amount).toFixed(0) + '</strong>' +
-                  '<button class="muted" data-del-m="' + esc(e.id) + '" aria-label="Delete entry" style="padding:4px;">' +
-                    '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:14px;height:14px;"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>' +
-                  '</button>' +
-                '</div>' +
-              '</div>';
-            }).join('') + '</div>') +
-        '</section>' +
-
-        '<section class="card">' +
-          '<div class="row mb-3">' +
-            '<h3 class="h3">Shared Savings Targets</h3>' +
-            '<button id="add-target-btn" class="btn btn-soft btn-sm">+ Target</button>' +
-          '</div>' +
-          (data.savingsTargets.length === 0 ? '<div class="empty-state">No savings targets yet.</div>' :
-            '<div class="stack">' + data.savingsTargets.map(function (t) {
-              const cur = Number(t.current || 0);
-              const tgt = Number(t.target || 1);
-              const pct = Math.min(100, Math.round((cur / tgt) * 100));
-              return '<div class="well">' +
-                '<div class="row mb-2"><strong>' + esc(t.title) + '</strong><span class="small done-text">₹' + cur.toFixed(0) + ' / ₹' + tgt.toFixed(0) + ' (' + pct + '%)</span></div>' +
-                '<div class="progress-track"><div class="progress-fill" style="width:' + pct + '%;"></div></div>' +
-                '<div class="row mt-2" style="justify-content:flex-end;">' +
-                  '<button class="btn btn-soft btn-sm" data-upd-tg="' + esc(t.id) + '">Update</button>' +
-                  '<button class="btn btn-danger btn-sm" data-del-tg="' + esc(t.id) + '">Delete</button>' +
-                '</div>' +
-              '</div>';
-            }).join('') + '</div>') +
-        '</section>';
-
-      document.getElementById('money-month-input').onchange = function (e) {
-        if (e.target.value) { ui.moneyMonth = e.target.value; render(); }
-      };
-
-      document.getElementById('money-form').onsubmit = function (e) {
-        e.preventDefault();
-        const amt = Number(document.getElementById('me-amt').value);
-        if (!amt || amt <= 0) { showToast('Enter a valid amount', true); return; }
-        const entryDate = document.getElementById('me-date').value || ui.date;
-        data.moneyEntries.push({
-          id: uid(),
-          person: document.getElementById('me-person').value,
-          type: document.getElementById('me-type').value,
-          amount: amt,
-          category: document.getElementById('me-cat').value,
-          date: entryDate,
-          note: document.getElementById('me-note').value.trim()
-        });
-        ui.moneyMonth = getMonthKey(entryDate);
-        persist();
-        render();
-        showToast('Money entry saved');
-      };
-
-      el.querySelectorAll('[data-del-m]').forEach(function (b) {
-        b.onclick = function () {
-          const id = b.getAttribute('data-del-m');
-          data.moneyEntries = data.moneyEntries.filter(function (x) { return x.id !== id; });
-          persist();
-          render();
-          showToast('Entry deleted');
-        };
-      });
-
-      document.getElementById('add-target-btn').onclick = function () {
-        openModal(
-          '<h3 class="h3 mb-3">New Savings Target</h3>' +
-          '<div class="stack">' +
-            '<div><label class="label">Title</label><input id="tg-title" class="input" placeholder="e.g. Emergency Fund" /></div>' +
-            '<div><label class="label">Target Amount (₹)</label><input id="tg-target" type="number" min="1" class="input" placeholder="25000" /></div>' +
-            '<div><label class="label">Current Saved (₹)</label><input id="tg-current" type="number" min="0" class="input" value="0" /></div>' +
-            '<div class="row mt-2" style="justify-content:flex-end;">' +
-              '<button id="tg-c" class="btn btn-soft btn-sm">Cancel</button>' +
-              '<button id="tg-s" class="btn btn-primary btn-sm">Save</button>' +
-            '</div>' +
-          '</div>'
-        );
-        document.getElementById('tg-c').onclick = closeModal;
-        document.getElementById('tg-s').onclick = function () {
-          const title = document.getElementById('tg-title').value.trim();
-          const target = Number(document.getElementById('tg-target').value);
-          const current = Number(document.getElementById('tg-current').value || 0);
-          if (!title || !target || target <= 0) { showToast('Enter title and target amount', true); return; }
-          data.savingsTargets.push({ id: uid(), title: title, target: target, current: current });
-          persist();
-          closeModal();
-          render();
-          showToast('Target added');
+      document.getElementById('add-weight-btn').onclick = () => {
+        const defP = activePerson === 'Both' ? 'Salman' : activePerson;
+        openModal(`
+          <h3 class="card-title" style="margin-bottom:12px">Log Weight</h3>
+          <div class="form-grid">
+            <div class="field"><label>Person</label><select id="w-p"><option ${defP==='Salman'?'selected':''}>Salman</option><option ${defP==='Musu'?'selected':''}>Musu</option></select></div>
+            <div class="field"><label>Weight (kg)</label><input id="w-val" type="number" step="0.1" placeholder="e.g., 54.5"/></div>
+            <div class="field"><label>Date</label><input id="w-date" type="date" value="${activeDate}"/></div>
+            <div class="field"><label>Note (optional)</label><input id="w-note" placeholder="Morning, after wake up"/></div>
+            <div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-secondary btn-full" id="m-cancel">Cancel</button><button class="btn btn-primary btn-full" id="m-save">Save</button></div>
+          </div>
+        `);
+        document.getElementById('m-cancel').onclick = closeModal;
+        document.getElementById('m-save').onclick = () => {
+          const val = parseFloat(document.getElementById('w-val').value);
+          if (!val || val <= 0) { showToast('Enter a valid weight'); return; }
+          data.weights.push({ id: uid('w'), person: document.getElementById('w-p').value, value: val, date: document.getElementById('w-date').value || activeDate, note: document.getElementById('w-note').value.trim() });
+          persistExtras(); closeModal(); render(); showToast('Weight saved');
         };
       };
 
-      el.querySelectorAll('[data-upd-tg]').forEach(function (b) {
-        b.onclick = function () {
-          const id = b.getAttribute('data-upd-tg');
-          const t = data.savingsTargets.find(function (x) { return x.id === id; });
-          if (!t) return;
-          openModal(
-            '<h3 class="h3 mb-3">Update: ' + esc(t.title) + '</h3>' +
-            '<div class="stack">' +
-              '<div><label class="label">Current Saved (₹)</label><input id="ut-cur" type="number" min="0" class="input" value="' + Number(t.current || 0) + '" /></div>' +
-              '<div><label class="label">Target Amount (₹)</label><input id="ut-tgt" type="number" min="1" class="input" value="' + Number(t.target || 1) + '" /></div>' +
-              '<div class="row mt-2" style="justify-content:flex-end;">' +
-                '<button id="ut-c" class="btn btn-soft btn-sm">Cancel</button>' +
-                '<button id="ut-s" class="btn btn-primary btn-sm">Update</button>' +
-              '</div>' +
-            '</div>'
-          );
-          document.getElementById('ut-c').onclick = closeModal;
-          document.getElementById('ut-s').onclick = function () {
-            t.current = Number(document.getElementById('ut-cur').value || 0);
-            t.target = Math.max(1, Number(document.getElementById('ut-tgt').value || 1));
-            persist();
-            closeModal();
-            render();
-            showToast('Target updated');
-          };
+      document.getElementById('add-workout-btn').onclick = () => {
+        const defP = activePerson === 'Both' ? 'Musu' : activePerson;
+        openModal(`
+          <h3 class="card-title" style="margin-bottom:12px">Log Workout</h3>
+          <div class="form-grid">
+            <div class="field"><label>Person</label><select id="wo-p"><option ${defP==='Salman'?'selected':''}>Salman</option><option ${defP==='Musu'?'selected':''}>Musu</option></select></div>
+            <div class="field"><label>Activity</label><input id="wo-title" placeholder="e.g., Glute bridges & lunges"/></div>
+            <div class="field"><label>Duration (minutes)</label><input id="wo-dur" type="number" placeholder="30"/></div>
+            <div class="field"><label>Date</label><input id="wo-date" type="date" value="${activeDate}"/></div>
+            <div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-secondary btn-full" id="m-cancel">Cancel</button><button class="btn btn-primary btn-full" id="m-save">Save</button></div>
+          </div>
+        `);
+        document.getElementById('m-cancel').onclick = closeModal;
+        document.getElementById('m-save').onclick = () => {
+          const title = document.getElementById('wo-title').value.trim();
+          const duration = parseInt(document.getElementById('wo-dur').value, 10) || 0;
+          if (!title) { showToast('Enter workout name'); return; }
+          data.workouts.push({ id: uid('wo'), person: document.getElementById('wo-p').value, title, duration, date: document.getElementById('wo-date').value || activeDate });
+          persistExtras(); closeModal(); render(); showToast('Workout saved');
         };
-      });
-
-      el.querySelectorAll('[data-del-tg]').forEach(function (b) {
-        b.onclick = function () {
-          const id = b.getAttribute('data-del-tg');
-          data.savingsTargets = data.savingsTargets.filter(function (x) { return x.id !== id; });
-          persist();
-          render();
-          showToast('Target deleted');
-        };
-      });
-    }
-
-    /* ================= E. REVIEW ================= */
-    function renderReview(el) {
-      const isW = ui.reviewMode === 'weekly';
-      const weekDates = isW ? getWeekDates(ui.reviewWeekStart) : [];
-      function inPeriod(dateStr) {
-        if (!dateStr) return false;
-        return isW ? weekDates.indexOf(dateStr) !== -1 : getMonthKey(dateStr) === ui.reviewMonth;
-      }
-
-      const logs = Object.keys(data.dailyLogs).map(function (k) { return data.dailyLogs[k]; }).filter(function (l) { return inPeriod(l.date); });
-      const doneCount = logs.reduce(function (s, l) { return s + (l.tasks || []).filter(function (t) { return t.done; }).length; }, 0);
-      const totalCount = logs.reduce(function (s, l) { return s + (l.tasks || []).length; }, 0);
-      const pct = totalCount ? Math.round((doneCount / totalCount) * 100) : 0;
-
-      const sleeps = logs.map(function (l) { return Number(l.sleepHours); }).filter(function (v) { return v > 0; });
-      const avgSleep = sleeps.length ? (sleeps.reduce(function (a, b) { return a + b; }, 0) / sleeps.length).toFixed(1) + 'h' : '—';
-      const totalWater = logs.reduce(function (s, l) { return s + Number(l.water || 0); }, 0);
-      const studyMin = data.studySessions.filter(function (s) { return inPeriod(s.date); }).reduce(function (a, b) { return a + Number(b.duration || 0); }, 0);
-      const woCount = data.workouts.filter(function (w) { return inPeriod(w.date); }).length;
-      const savedAmt = data.moneyEntries.filter(function (m) { return inPeriod(m.date) && m.type === 'saving'; }).reduce(function (a, b) { return a + Number(b.amount || 0); }, 0);
-      const spentAmt = data.moneyEntries.filter(function (m) { return inPeriod(m.date) && m.type === 'expense'; }).reduce(function (a, b) { return a + Number(b.amount || 0); }, 0);
-
-      const refKey = isW ? ('week_' + ui.reviewWeekStart) : ('month_' + ui.reviewMonth);
-      const ref = data.reflections[refKey] || { well: '', diff: '', next: '' };
-
-      el.innerHTML =
-        '<section class="card">' +
-          '<div class="row mb-3">' +
-            '<div class="segmented">' +
-              '<button id="rv-weekly" class="' + (isW ? 'active' : '') + '">Weekly</button>' +
-              '<button id="rv-monthly" class="' + (!isW ? 'active' : '') + '">Monthly</button>' +
-            '</div>' +
-            '<div class="date-bar">' +
-              '<button class="nav-arrow" id="rv-prev">‹</button>' +
-              '<span class="xs" style="font-weight:600;padding:0 4px;">' + (isW ? ui.reviewWeekStart : formatMonth(ui.reviewMonth)) + '</span>' +
-              '<button class="nav-arrow" id="rv-next">›</button>' +
-            '</div>' +
-          '</div>' +
-          '<div class="grid-3">' +
-            '<div class="stat-box"><span class="xs muted">Checklist</span><span class="stat-val done-text">' + pct + '%</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Avg Sleep</span><span class="stat-val">' + avgSleep + '</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Water</span><span class="stat-val">' + totalWater + '</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Study</span><span class="stat-val">' + studyMin + 'm</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Workouts</span><span class="stat-val">' + woCount + '</span></div>' +
-            '<div class="stat-box"><span class="xs muted">Saved</span><span class="stat-val done-text">₹' + savedAmt.toFixed(0) + '</span></div>' +
-          '</div>' +
-          '<div class="well row mt-2"><span class="xs muted">Total Expenses</span><strong class="danger-text">₹' + spentAmt.toFixed(0) + '</strong></div>' +
-        '</section>' +
-
-        '<section class="card">' +
-          '<h3 class="h3 mb-3">' + (isW ? 'Weekly' : 'Monthly') + ' Reflection</h3>' +
-          '<form id="ref-form" class="stack">' +
-            '<div><label class="label">What went well</label><textarea id="rf-well" rows="2" class="input" placeholder="Small wins...">' + esc(ref.well) + '</textarea></div>' +
-            '<div><label class="label">What was difficult</label><textarea id="rf-diff" rows="2" class="input" placeholder="Be kind to yourselves...">' + esc(ref.diff) + '</textarea></div>' +
-            '<div><label class="label">Next focus</label><textarea id="rf-next" rows="2" class="input" placeholder="One gentle step forward...">' + esc(ref.next) + '</textarea></div>' +
-            '<button type="submit" class="btn btn-primary btn-full">Save Reflection</button>' +
-          '</form>' +
-        '</section>';
-
-      document.getElementById('rv-weekly').onclick = function () { ui.reviewMode = 'weekly'; render(); };
-      document.getElementById('rv-monthly').onclick = function () { ui.reviewMode = 'monthly'; render(); };
-      document.getElementById('rv-prev').onclick = function () {
-        if (isW) ui.reviewWeekStart = addDays(ui.reviewWeekStart, -7);
-        else ui.reviewMonth = addMonths(ui.reviewMonth, -1);
-        render();
-      };
-      document.getElementById('rv-next').onclick = function () {
-        if (isW) ui.reviewWeekStart = addDays(ui.reviewWeekStart, 7);
-        else ui.reviewMonth = addMonths(ui.reviewMonth, 1);
-        render();
-      };
-      document.getElementById('ref-form').onsubmit = function (e) {
-        e.preventDefault();
-        data.reflections[refKey] = {
-          well: document.getElementById('rf-well').value.trim(),
-          diff: document.getElementById('rf-diff').value.trim(),
-          next: document.getElementById('rf-next').value.trim()
-        };
-        persist();
-        showToast('Reflection saved');
       };
     }
 
-    /* ================= SETTINGS MODAL ================= */
-    document.getElementById('open-settings-btn').onclick = function () {
-      openModal(
-        '<h3 class="h3 mb-2">Settings & Backup</h3>' +
-        '<p class="small muted mb-3">Your data saves locally and syncs live via Firebase Firestore (grow-together-2027) when online.</p>' +
-        '<div class="stack">' +
-          '<button id="bk-export" class="btn btn-primary btn-full">Export JSON Backup</button>' +
-          '<label class="btn btn-soft btn-full" style="cursor:pointer;">Import JSON Backup<input id="bk-import" type="file" accept="application/json" style="display:none;" /></label>' +
-          '<button id="bk-reset" class="btn btn-danger btn-full">Clear / Reset All Data</button>' +
-          '<button id="bk-close" class="btn btn-soft btn-full">Close</button>' +
-        '</div>'
-      );
-      document.getElementById('bk-close').onclick = closeModal;
-      document.getElementById('bk-export').onclick = function () {
+    function renderGrowth(main) {
+      const studies = data.studies.filter(s => activePerson === 'Both' || s.person === activePerson).sort((a,b) => b.date.localeCompare(a.date));
+      const totalMin = studies.reduce((a, b) => a + Number(b.minutes || 0), 0);
+
+      main.innerHTML = `
+        <div class="grid-2">
+          <div class="card">
+            <h3 class="card-title">Salman's Rhythm</h3>
+            <p class="card-sub" style="margin-top:6px">Madrasa ~5:45 AM → Recovery sleep → Work 10 AM – 10/11 PM → Sleep immediately after home. Meals & prayer during work break.</p>
+          </div>
+          <div class="card">
+            <h3 class="card-title">Musu's Rhythm</h3>
+            <p class="card-sub" style="margin-top:6px">Leave 6:50 AM → College 8 AM – 4:30 PM → Home ~6 PM → 45–60 min study (25-min blocks) → Protect bedtime.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div><h3 class="card-title">Study Sessions</h3><p class="card-sub">${(totalMin / 60).toFixed(1)} hrs total logged</p></div><button id="add-study-btn" class="btn btn-primary" style="padding:7px 12px;font-size:12px">+ Log Study</button></div>
+          <div class="stack">
+            ${studies.length ? studies.slice(0, 15).map(s => `
+              <div class="row-item">
+                <div class="row-main"><div class="row-title">${escapeHtml(s.topic)}</div><div class="row-meta">${escapeHtml(s.person)} • ${s.date} • ${s.minutes} min</div></div>
+                <button class="mini-btn danger" data-del-study="${s.id}">×</button>
+              </div>
+            `).join('') : `<div class="empty-state">No study sessions yet.</div>`}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div><h3 class="card-title">Shared Goals 2027</h3><p class="card-sub">Small steps, together</p></div><button id="add-goal-btn" class="btn btn-primary" style="padding:7px 12px;font-size:12px">+ Add Goal</button></div>
+          <div class="stack">
+            ${data.goals.length ? data.goals.map(g => `
+              <div class="task-item ${g.done ? 'done' : ''}">
+                <button class="task-check" data-tog-goal="${g.id}">✓</button>
+                <div class="task-title">${escapeHtml(g.title)}</div>
+                <button class="mini-btn danger" data-del-goal="${g.id}">×</button>
+              </div>
+            `).join('') : `<div class="empty-state">No shared goals added yet.</div>`}
+          </div>
+        </div>
+      `;
+
+      main.querySelectorAll('[data-del-study]').forEach(b => b.onclick = () => { data.studies = data.studies.filter(x => x.id !== b.dataset.delStudy); persistExtras(); render(); });
+      main.querySelectorAll('[data-tog-goal]').forEach(b => b.onclick = () => { const g = data.goals.find(x => x.id === b.dataset.togGoal); if (g) { g.done = !g.done; persistExtras(); render(); } });
+      main.querySelectorAll('[data-del-goal]').forEach(b => b.onclick = () => { data.goals = data.goals.filter(x => x.id !== b.dataset.delGoal); persistExtras(); render(); });
+
+      document.getElementById('add-study-btn').onclick = () => {
+        const defP = activePerson === 'Both' ? 'Musu' : activePerson;
+        openModal(`
+          <h3 class="card-title" style="margin-bottom:12px">Log Study Session</h3>
+          <div class="form-grid">
+            <div class="field"><label>Person</label><select id="st-p"><option ${defP==='Salman'?'selected':''}>Salman</option><option ${defP==='Musu'?'selected':''}>Musu</option></select></div>
+            <div class="field"><label>Topic</label><input id="st-topic" placeholder="e.g., Chapter 4 revision"/></div>
+            <div class="field"><label>Minutes</label><input id="st-min" type="number" placeholder="25"/></div>
+            <div class="field"><label>Date</label><input id="st-date" type="date" value="${activeDate}"/></div>
+            <div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-secondary btn-full" id="m-cancel">Cancel</button><button class="btn btn-primary btn-full" id="m-save">Save</button></div>
+          </div>
+        `);
+        document.getElementById('m-cancel').onclick = closeModal;
+        document.getElementById('m-save').onclick = () => {
+          const topic = document.getElementById('st-topic').value.trim();
+          const minutes = parseInt(document.getElementById('st-min').value, 10) || 0;
+          if (!topic || minutes <= 0) { showToast('Enter topic & minutes'); return; }
+          data.studies.push({ id: uid('st'), person: document.getElementById('st-p').value, topic, minutes, date: document.getElementById('st-date').value || activeDate });
+          persistExtras(); closeModal(); render(); showToast('Study logged');
+        };
+      };
+
+      document.getElementById('add-goal-btn').onclick = () => {
+        openModal(`
+          <h3 class="card-title" style="margin-bottom:12px">Add Shared Goal</h3>
+          <div class="form-grid">
+            <div class="field"><label>Goal</label><input id="g-title" placeholder="e.g., Read 1 book together"/></div>
+            <div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-secondary btn-full" id="m-cancel">Cancel</button><button class="btn btn-primary btn-full" id="m-save">Add</button></div>
+          </div>
+        `);
+        document.getElementById('m-cancel').onclick = closeModal;
+        document.getElementById('m-save').onclick = () => {
+          const title = document.getElementById('g-title').value.trim();
+          if (!title) return;
+          data.goals.push({ id: uid('g'), title, done: false });
+          persistExtras(); closeModal(); render(); showToast('Goal added');
+        };
+      };
+    }
+
+    function renderMoney(main) {
+      const entries = data.moneyEntries
+        .filter(e => e.date.startsWith(moneyMonth))
+        .filter(e => activePerson === 'Both' || e.person === activePerson)
+        .sort((a,b) => b.date.localeCompare(a.date));
+
+      const savings = entries.filter(e => e.type === 'saving').reduce((a,b) => a + Number(b.amount || 0), 0);
+      const expenses = entries.filter(e => e.type === 'expense').reduce((a,b) => a + Number(b.amount || 0), 0);
+      const income = entries.filter(e => e.type === 'income').reduce((a,b) => a + Number(b.amount || 0), 0);
+
+      main.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+          <input id="money-month" type="month" value="${moneyMonth}" style="max-width:170px;color-scheme:dark"/>
+          <button id="add-money-btn" class="btn btn-primary" style="padding:8px 14px;font-size:12px">+ Add Entry</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-tile"><div class="stat-label">Savings</div><div class="stat-value" style="color:var(--sage)">₹${savings.toLocaleString('en-IN')}</div></div>
+          <div class="stat-tile"><div class="stat-label">Expenses</div><div class="stat-value" style="color:var(--coral)">₹${expenses.toLocaleString('en-IN')}</div></div>
+          <div class="stat-tile"><div class="stat-label">Income</div><div class="stat-value" style="color:var(--accent)">₹${income.toLocaleString('en-IN')}</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><h3 class="card-title">Entries (${moneyMonth})</h3></div>
+          <div class="stack">
+            ${entries.length ? entries.map(e => `
+              <div class="row-item">
+                <div class="row-main">
+                  <div class="row-title">${escapeHtml(e.category)} ${e.note ? '• ' + escapeHtml(e.note) : ''}</div>
+                  <div class="row-meta">${escapeHtml(e.person)} • ${e.date} • ${e.type}</div>
+                </div>
+                <div class="row-right">
+                  <span class="badge ${e.type==='saving'?'sage':(e.type==='expense'?'coral':'')}">₹${Number(e.amount).toLocaleString('en-IN')}</span>
+                  <button class="mini-btn danger" data-del-money="${e.id}">×</button>
+                </div>
+              </div>
+            `).join('') : `<div class="empty-state">No entries for ${moneyMonth}.</div>`}
+          </div>
+        </div>
+      `;
+
+      document.getElementById('money-month').onchange = e => { moneyMonth = e.target.value; render(); };
+      main.querySelectorAll('[data-del-money]').forEach(b => b.onclick = () => {
+        data.moneyEntries = data.moneyEntries.filter(x => x.id !== b.dataset.delMoney);
+        persistExtras(); render(); showToast('Entry deleted');
+      });
+
+      document.getElementById('add-money-btn').onclick = () => {
+        const defP = activePerson === 'Both' ? 'Salman' : activePerson;
+        openModal(`
+          <h3 class="card-title" style="margin-bottom:12px">Add Money Entry</h3>
+          <div class="form-grid">
+            <div class="field"><label>Person</label><select id="mo-p"><option ${defP==='Salman'?'selected':''}>Salman</option><option ${defP==='Musu'?'selected':''}>Musu</option></select></div>
+            <div class="field"><label>Type</label><select id="mo-type"><option value="expense">Expense</option><option value="saving">Saving</option><option value="income">Income</option></select></div>
+            <div class="field"><label>Amount (₹)</label><input id="mo-amt" type="number" step="0.01" placeholder="e.g., 150"/></div>
+            <div class="field"><label>Category</label><select id="mo-cat">${MONEY_CATEGORIES.map(c => `<option>${c}</option>`).join('')}</select></div>
+            <div class="field"><label>Date</label><input id="mo-date" type="date" value="${activeDate}"/></div>
+            <div class="field"><label>Note (optional)</label><input id="mo-note" placeholder="Lunch / bus / savings"/></div>
+            <div style="display:flex;gap:8px;margin-top:6px"><button class="btn btn-secondary btn-full" id="m-cancel">Cancel</button><button class="btn btn-primary btn-full" id="m-save">Save</button></div>
+          </div>
+        `);
+        document.getElementById('m-cancel').onclick = closeModal;
+        document.getElementById('m-save').onclick = () => {
+          const amount = parseFloat(document.getElementById('mo-amt').value);
+          if (!amount || amount <= 0) { showToast('Enter a valid amount'); return; }
+          const date = document.getElementById('mo-date').value || activeDate;
+          data.moneyEntries.push({ id: uid('mo'), person: document.getElementById('mo-p').value, type: document.getElementById('mo-type').value, amount, category: document.getElementById('mo-cat').value, date, note: document.getElementById('mo-note').value.trim() });
+          moneyMonth = date.slice(0, 7);
+          persistExtras(); closeModal(); render(); showToast('Money entry saved');
+        };
+      };
+    }
+
+    function renderReview(main) {
+      const refKey = reviewMode === 'weekly' ? activeDate.slice(0, 10) : activeDate.slice(0, 7);
+      const saved = (data.reflections[reviewMode] && data.reflections[reviewMode][refKey]) || {};
+      const dayStats = getDayStats(activeDate, activePerson);
+      const totalStudyMin = data.studies.reduce((a,b) => a + Number(b.minutes || 0), 0);
+
+      main.innerHTML = `
+        <div class="segmented" style="width:fit-content">
+          <button class="seg-btn ${reviewMode==='weekly'?'active':''}" id="rev-w">Weekly</button>
+          <button class="seg-btn ${reviewMode==='monthly'?'active':''}" id="rev-m">Monthly</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="stat-tile"><div class="stat-label">Today %</div><div class="stat-value">${dayStats.pct}%</div></div>
+          <div class="stat-tile"><div class="stat-label">Study</div><div class="stat-value">${(totalStudyMin/60).toFixed(1)}h</div></div>
+          <div class="stat-tile"><div class="stat-label">Workouts</div><div class="stat-value">${data.workouts.length}</div></div>
+        </div>
+
+        <div class="card">
+          <h3 class="card-title">${reviewMode === 'weekly' ? 'Weekly Reflection' : 'Monthly Reflection'}</h3>
+          <p class="card-sub" style="margin-bottom:12px">Period: ${refKey}</p>
+          <div class="form-grid">
+            <div class="field"><label>${reviewMode==='weekly'?'What went well?':'Best memory of the month'}</label><textarea id="rf-1">${escapeHtml(saved.q1 || '')}</textarea></div>
+            <div class="field"><label>${reviewMode==='weekly'?'What was difficult?':'Lessons learned'}</label><textarea id="rf-2">${escapeHtml(saved.q2 || '')}</textarea></div>
+            <div class="field"><label>${reviewMode==='weekly'?'What should improve next week?':'Goals for next month'}</label><textarea id="rf-3">${escapeHtml(saved.q3 || '')}</textarea></div>
+            <button id="save-ref-btn" class="btn btn-primary btn-full">Save Reflection</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById('rev-w').onclick = () => { reviewMode = 'weekly'; render(); };
+      document.getElementById('rev-m').onclick = () => { reviewMode = 'monthly'; render(); };
+      document.getElementById('save-ref-btn').onclick = () => {
+        if (!data.reflections[reviewMode]) data.reflections[reviewMode] = {};
+        data.reflections[reviewMode][refKey] = {
+          q1: document.getElementById('rf-1').value.trim(),
+          q2: document.getElementById('rf-2').value.trim(),
+          q3: document.getElementById('rf-3').value.trim()
+        };
+        persistExtras(); showToast('Reflection saved');
+      };
+    }
+
+    function render() {
+      document.getElementById('active-date').value = activeDate;
+      document.querySelectorAll('#person-switch .seg-btn').forEach(b => b.classList.toggle('active', b.dataset.person === activePerson));
+      document.querySelectorAll('.bottom-nav .nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === activeTab));
+      const main = document.getElementById('app-main');
+      if (activeTab === 'today') renderToday(main);
+      else if (activeTab === 'health') renderHealth(main);
+      else if (activeTab === 'growth') renderGrowth(main);
+      else if (activeTab === 'money') renderMoney(main);
+      else if (activeTab === 'review') renderReview(main);
+    }
+
+    document.querySelectorAll('#person-switch .seg-btn').forEach(b => b.onclick = () => { activePerson = b.dataset.person; render(); });
+    document.querySelectorAll('.bottom-nav .nav-btn').forEach(b => b.onclick = () => { activeTab = b.dataset.tab; window.scrollTo(0, 0); render(); });
+    document.getElementById('active-date').onchange = e => { if (e.target.value) { activeDate = e.target.value; render(); } };
+    document.getElementById('prev-day').onclick = () => { activeDate = shiftDate(activeDate, -1); render(); };
+    document.getElementById('next-day').onclick = () => { activeDate = shiftDate(activeDate, 1); render(); };
+
+    document.getElementById('open-settings').onclick = () => {
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:6px">Settings & Backup</h3>
+        <p class="card-sub" style="margin-bottom:14px">Export or restore all data as JSON.</p>
+        <div class="stack">
+          <button id="exp-btn" class="btn btn-primary btn-full">Export JSON Backup</button>
+          <label class="btn btn-secondary btn-full" style="cursor:pointer">Import JSON Backup<input id="imp-file" type="file" accept="application/json" style="display:none"/></label>
+          <button id="rst-btn" class="btn btn-danger btn-full">Reset Local Data</button>
+          <button id="cls-btn" class="btn btn-secondary btn-full">Close</button>
+        </div>
+      `);
+      document.getElementById('cls-btn').onclick = closeModal;
+      document.getElementById('exp-btn').onclick = () => {
         const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = 'better_together_2027_' + toDateKey() + '.json';
+        a.download = `better_together_2027_backup_${todayISO()}.json`;
         a.click();
         showToast('Backup exported');
       };
-      document.getElementById('bk-import').onchange = function (e) {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = function () {
+      document.getElementById('imp-file').onchange = e => {
+        const f = e.target.files[0]; if (!f) return;
+        const r = new FileReader();
+        r.onload = () => {
           try {
-            const parsed = JSON.parse(String(reader.result));
-            const base = emptyData();
-            Object.keys(base).forEach(function (k) {
-              if (parsed[k] !== undefined && parsed[k] !== null) base[k] = parsed[k];
-            });
-            data = base;
-            persist();
-            closeModal();
-            render();
-            showToast('Backup restored');
-          } catch (err) {
-            showToast('Invalid JSON file', true);
-          }
+            const parsed = JSON.parse(r.result);
+            data = { ...emptyData(), ...parsed };
+            persistAll(); closeModal(); render(); showToast('Backup restored & synced');
+          } catch { showToast('Invalid JSON file'); }
         };
-        reader.readAsText(file);
+        r.readAsText(f);
       };
-      document.getElementById('bk-reset').onclick = function () {
-        openModal(
-          '<h3 class="h3 mb-2">Reset All Data?</h3>' +
-          '<p class="small muted mb-3">This will clear all saved tasks, weights, workouts, study sessions, money entries, and reflections.</p>' +
-          '<div class="row" style="justify-content:flex-end;">' +
-            '<button id="rs-cancel" class="btn btn-soft btn-sm">Cancel</button>' +
-            '<button id="rs-confirm" class="btn btn-danger btn-sm">Yes, Reset</button>' +
-          '</div>'
-        );
-        document.getElementById('rs-cancel').onclick = closeModal;
-        document.getElementById('rs-confirm').onclick = function () {
-          data = emptyData();
-          persist();
-          closeModal();
-          render();
-          showToast('All data cleared');
-        };
+      document.getElementById('rst-btn').onclick = () => {
+        if (!confirm('Clear local data on this device?')) return;
+        data = emptyData();
+        localStorage.removeItem(STORAGE_KEY);
+        closeModal(); render(); showToast('Local data reset');
       };
     };
 
-    /* Boot immediately from localStorage so UI is never blank */
-    setSyncStatus('Offline', false);
+    /* Boot immediately from localStorage */
     render();
 
-    /* Connect to Firebase Firestore in the background for real-time sync */
+    /* Separate real-time listeners so Salman & Musu don't overwrite each other */
     try {
       const app = initializeApp(firebaseConfig);
       db = getFirestore(app);
-      sharedDocRef = doc(db, 'bt2027', 'shared_state');
+      salmanDocRef = doc(db, 'bt2027', 'salman_state');
+      musuDocRef = doc(db, 'bt2027', 'musu_state');
+      sharedExtrasRef = doc(db, 'bt2027', 'shared_extras');
 
-      onSnapshot(sharedDocRef, function (snapshot) {
-        if (snapshot.exists()) {
-          const remote = snapshot.data();
-          const remoteTime = Number(remote.updatedAt || 0);
-          const localTime = Number(data.updatedAt || 0);
-          if (remoteTime > localTime) {
-            isRemoteUpdate = true;
-            const base = emptyData();
-            Object.keys(base).forEach(function (k) {
-              if (remote[k] !== undefined && remote[k] !== null) base[k] = remote[k];
+      onSnapshot(
+        salmanDocRef,
+        snapshot => {
+          if (snapshot.exists()) {
+            const remoteLogs = snapshot.data().logs || {};
+            Object.keys(remoteLogs).forEach(date => {
+              if (!data.dailyLogs[date]) data.dailyLogs[date] = {};
+              data.dailyLogs[date].Salman = remoteLogs[date];
             });
-            base.updatedAt = remoteTime;
-            data = base;
-            try {
-              localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
-            } catch (e) {}
+            saveLocal();
             render();
-            isRemoteUpdate = false;
           }
-        } else if (Object.keys(data.dailyLogs).length || data.weights.length || data.moneyEntries.length) {
-          setDoc(sharedDocRef, data).catch(function () {});
-        }
-        setSyncStatus('Synced', true);
-      }, function () {
-        setSyncStatus('Offline', false);
-      });
-    } catch (e) {
+          setSyncStatus('Synced', true);
+        },
+        () => setSyncStatus('Offline', false)
+      );
+
+      onSnapshot(
+        musuDocRef,
+        snapshot => {
+          if (snapshot.exists()) {
+            const remoteLogs = snapshot.data().logs || {};
+            Object.keys(remoteLogs).forEach(date => {
+              if (!data.dailyLogs[date]) data.dailyLogs[date] = {};
+              data.dailyLogs[date].Musu = remoteLogs[date];
+            });
+            saveLocal();
+            render();
+          }
+          setSyncStatus('Synced', true);
+        },
+        () => setSyncStatus('Offline', false)
+      );
+
+      onSnapshot(
+        sharedExtrasRef,
+        snapshot => {
+          if (snapshot.exists()) {
+            const r = snapshot.data();
+            ['weights', 'workouts', 'studies', 'goals', 'moneyEntries', 'savingsTargets', 'reflections'].forEach(k => {
+              if (r[k] !== undefined && r[k] !== null) data[k] = r[k];
+            });
+            saveLocal();
+            render();
+          }
+          setSyncStatus('Synced', true);
+        },
+        () => setSyncStatus('Offline', false)
+      );
+    } catch {
       setSyncStatus('Offline', false);
     }
   </script>
