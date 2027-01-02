@@ -681,15 +681,15 @@
 
     const MEAL_PLANS = {
       Salman: [
-        { label: 'Early Morning', text: '1 glass water + 2 dates or banana before madrasa; light breakfast after recovery sleep (2 eggs/dosa/puttu + tea).' },
-        { label: 'Midday / Work Break', text: 'Rice or chapati + fish/chicken/dal/egg curry + veggies + curd.' },
+        { label: 'Breakfast', text: '1 glass water + 2 dates or banana before madrasa; light breakfast after recovery sleep (2 eggs/dosa/puttu + tea).' },
+        { label: 'Lunch (Work Break)', text: 'Rice or chapati + fish/chicken/dal/egg curry + veggies + curd.' },
         { label: 'Evening Snack', text: 'Roasted peanuts, boiled eggs, or banana + milk shake for healthy calories.' },
-        { label: 'Night (Keep Light)', text: 'Chapati/dosa/oats + protein curry so you can sleep soon after returning home.' }
+        { label: 'Dinner (Keep Light)', text: 'Chapati/dosa/oats + protein curry so you can sleep soon after returning home.' }
       ],
       Musu: [
-        { label: 'Before College (6:30 AM)', text: '2 boiled eggs or peanut butter toast + banana or milk (quick fuel).' },
+        { label: 'Breakfast (6:30 AM)', text: '2 boiled eggs or peanut butter toast + banana or milk (quick fuel before college).' },
         { label: 'Lunch (College)', text: 'Rice/chapati + chicken/fish/egg/dal + thoran/veggies for steady protein.' },
-        { label: 'After College (6:00 PM)', text: 'High-protein snack: milk/banana shake, roasted chana, or peanuts + dates.' },
+        { label: 'Evening Snack (6:00 PM)', text: 'High-protein snack: milk/banana shake, roasted chana, or peanuts + dates.' },
         { label: 'Dinner', text: 'Balanced home meal (rice/chapati + protein + veg) + plenty of water before bedtime.' }
       ]
     };
@@ -814,6 +814,9 @@
         data.dailyLogs[date][person] = {
           sleepHours: 0,
           waterGlasses: 0,
+          breakfastChecked: false,
+          lunchChecked: false,
+          dinnerChecked: false,
           proteinChecked: false,
           balancedMealChecked: false,
           tasks: DEFAULT_TASKS[person].map((t, i) => ({
@@ -1090,7 +1093,7 @@
 
       let html = `
         <div class="note-box">
-          <strong>2027 Plan:</strong> 3 workouts per week per person, paired with simple protein & balanced meals for steady, healthy progress—always protecting sleep.
+          <strong>2027 Plan:</strong> 3 workouts per week per person, paired with simple breakfast, lunch & dinner check-ins for steady, healthy progress—always protecting sleep.
         </div>
       `;
 
@@ -1098,7 +1101,12 @@
         const d = ensureDay(activeDate, p);
         html += `
           <div class="card">
-            <div class="card-header"><div><h3 class="card-title">${p}'s Daily Check-in</h3><p class="card-sub">${formatDateLong(activeDate)}</p></div></div>
+            <div class="card-header"><div><h3 class="card-title">${p}'s Daily Meal Check-in</h3><p class="card-sub">${formatDateLong(activeDate)}</p></div></div>
+            <div class="grid-3" style="margin-bottom:10px">
+              <label class="row-item" style="cursor:pointer;padding:8px 10px"><span class="row-title" style="font-size:13px">Breakfast</span><input type="checkbox" style="width:18px;height:18px;flex-shrink:0" data-bfast="${p}" ${d.breakfastChecked?'checked':''}/></label>
+              <label class="row-item" style="cursor:pointer;padding:8px 10px"><span class="row-title" style="font-size:13px">Lunch</span><input type="checkbox" style="width:18px;height:18px;flex-shrink:0" data-lunch="${p}" ${d.lunchChecked?'checked':''}/></label>
+              <label class="row-item" style="cursor:pointer;padding:8px 10px"><span class="row-title" style="font-size:13px">Dinner</span><input type="checkbox" style="width:18px;height:18px;flex-shrink:0" data-dinner="${p}" ${d.dinnerChecked?'checked':''}/></label>
+            </div>
             <div class="grid-2">
               <label class="row-item" style="cursor:pointer"><span class="row-title">Protein meal</span><input type="checkbox" style="width:20px;height:20px" data-prot="${p}" ${d.proteinChecked?'checked':''}/></label>
               <label class="row-item" style="cursor:pointer"><span class="row-title">Balanced meals</span><input type="checkbox" style="width:20px;height:20px" data-bal="${p}" ${d.balancedMealChecked?'checked':''}/></label>
@@ -1167,6 +1175,9 @@
 
       main.innerHTML = html;
 
+      main.querySelectorAll('[data-bfast]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.bfast).breakfastChecked = el.checked; persistPerson(el.dataset.bfast); });
+      main.querySelectorAll('[data-lunch]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.lunch).lunchChecked = el.checked; persistPerson(el.dataset.lunch); });
+      main.querySelectorAll('[data-dinner]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.dinner).dinnerChecked = el.checked; persistPerson(el.dataset.dinner); });
       main.querySelectorAll('[data-prot]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.prot).proteinChecked = el.checked; persistPerson(el.dataset.prot); });
       main.querySelectorAll('[data-bal]').forEach(el => el.onchange = () => { ensureDay(activeDate, el.dataset.bal).balancedMealChecked = el.checked; persistPerson(el.dataset.bal); });
       main.querySelectorAll('[data-quick-wo]').forEach(b => b.onclick = () => {
